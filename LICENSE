@@ -1,0 +1,30 @@
+Copyright (c) 2026 Juan Varas (JvarasDev).
+Todos los derechos reservados.
+
+AVISO DE DERECHOS DE AUTOR Y USO DEL CÓDIGO
+
+Este repositorio contiene el código fuente del proyecto académico y de portafolio
+"GSM — Gestión Móvil y Seguimiento de Solicitudes de Servicios Digitales",
+desarrollado para la asignatura DSY1105 en Duoc UC (2026).
+
+1. Propiedad intelectual: El código fuente, diseño de interfaz, arquitectura y
+   documentación están protegidos por derechos de autor. No se otorga licencia
+   implícita ni explícita para su redistribución, copia, venta o uso comercial
+   sin autorización previa y por escrito del autor.
+
+2. Revisión y aprendizaje: Se permite la visualización pública únicamente con
+   fines de evaluación académica, revisión de portafolio y referencia técnica,
+   siempre manteniendo la debida atribución al autor original.
+
+3. Marcas y servicios de terceros: Android, Kotlin, Jetpack Compose, Firebase,
+   Appwrite, Flow Chile, WhatsApp y Apple/iOS son marcas registradas de sus
+   respectivos propietarios y se mencionan solo con fines descriptivos o de
+   integración técnica.
+
+4. Exclusión de credenciales: Este repositorio público NO incluye claves API,
+   secretos de servidor, archivos `google-services.json`, `local.properties`,
+   keystores de firma (`.jks`) ni binarios APK/AAB firmados.
+
+5. Sin garantías: El software se proporciona "tal cual" (AS IS), sin garantías
+   de ningún tipo, expresas o implícitas. El autor no se hace responsable por
+   daños derivados de su uso, modificación o despliegue por terceros.

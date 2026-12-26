@@ -1,0 +1,463 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (GSM Android App - Cloud Firestore)
+// ===============================================================
+//
+// Authentication & Custom Claims (trusted server-side source):
+//   - request.auth.token.rol: 'CLIENTE' | 'ADMINISTRADOR' | 'TECNICO' | 'SUPERVISOR'
+//   - request.auth.token.userId: int (matches clienteId / tecnicoId)
+//   - request.auth.token.email: string (matches usuarios/{correo} document ID)
+//
+// Collection: solicitudes
+// Document ID: {codigo} (matches codigoSeguimiento)
+// Fields:
+//   - codigoSeguimiento: string (required, 1..64, immutable, equals doc ID on create)
+//   - titulo: string (required, 1..200)
+//   - descripcion: string (required, 1..10000, may be AES-encrypted "ENC:...")
+//   - referencia: string (required, 1..200)
+//   - estado: string (required, enum EstadoSolicitud; must be 'RECIBIDA' on create)
+//   - clienteId: int (optional/recommended, immutable for TECNICO and CLIENTE)
+//   - tecnicoId: int | null (optional, immutable for TECNICO and CLIENTE)
+//   - id / idLocal: int (optional, local Room ID)
+//   - categoria: string (optional, 1..60)
+//   - prioridad: string (optional, enum PrioridadSolicitud: BAJA | MEDIA | ALTA | URGENTE)
+//   - servicioRelacionado: string | null (optional, <= 200)
+//   - activoRelacionado: string | null (optional, <= 500)
+//   - resolucion: string | null (optional, <= 10000)
+//   - motivoCancelacion: string | null (optional, <= 2000)
+//   - motivoReapertura: string | null (optional, <= 2000)
+//   - conformidadCliente: bool | null (optional)
+//   - calificacionCliente: int | null (optional, 1..5)
+//   - fechaLimite / fechaResolucion / fechaCierre: number | timestamp | null (optional)
+//   - fechaCreacion: number | timestamp (optional, immutable after create)
+//   - fechaActualizacion: number | timestamp (optional)
+//   - clienteFcmToken / tecnicoFcmToken: string | null (optional, <= 512)
+//   - alertaSla75Enviada / esSolicitudRemota: bool (optional)
+//
+// Subcollection: solicitudes/{codigo}/historial
+// Document ID: {eventoId} (auto-generated)
+// Immutable audit log (update and delete strictly denied).
+// Fields:
+//   - esComentarioInterno: bool (required; must be false when created by CLIENTE; hidden from CLIENTE reads)
+//   - esInterno: bool (optional; must be false when created by CLIENTE)
+//   - solicitudId / autorId / usuarioId: int (optional)
+//   - autorNombre: string (optional, 0..120)
+//   - autorRol / perfilUsuario: string (optional, enum RolUsuario; must match caller role for CLIENTE)
+//   - mensaje / comentario: string (optional, 0..10000)
+//   - evidenciaAdjunta: string | null (optional, <= 2000)
+//   - accion: string (optional, 1..60)
+//   - fecha / fechaCambio: number | timestamp (optional)
+//
+// Collection: usuarios
+// Document ID: {correo} (email address)
+// Fields:
+//   - id: int (optional, admin-only on update)
+//   - nombre: string (required, 1..120, safe self-update)
+//   - correo: string (required, valid email, <= 254, immutable for self)
+//   - rol: string (required, enum RolUsuario, admin-only)
+//   - empresa: string | null (optional, <= 150, safe self-update)
+//   - telefono: string | null (optional, <= 40, safe self-update)
+//   - medioContacto: string | null (optional, <= 50, safe self-update)
+//   - serviciosAsociados: string | null (optional, <= 1000, admin-only)
+//   - plan: string (optional, <= 40, admin-only)
+//   - ticketsDisponibles: int (optional, >= 0, admin-only)
+//   - estadoSuscripcion: string (optional, <= 40, admin-only)
+//   - activo: bool (optional, admin-only)
+//   - debeCambiarPassword: bool (optional, admin-only)
+//   - fechaCreacion: number | timestamp (optional, immutable for self)
+//   - fechaActualizacion: number | timestamp (optional, safe self-update)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function currentRole() {
+      return isAuthenticated() ? request.auth.token.rol : null;
+    }
+
+    function currentUserId() {
+      return isAuthenticated() ? request.auth.token.userId : null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && currentRole() == 'ADMINISTRADOR';
+    }
+
+    function isSupervisor() {
+      return isAuthenticated() && currentRole() == 'SUPERVISOR';
+    }
+
+    function isTecnico() {
+      return isAuthenticated() && currentRole() == 'TECNICO';
+    }
+
+    function isCliente() {
+      return isAuthenticated() && currentRole() == 'CLIENTE';
+    }
+
+    function isOwnerByEmail(correo) {
+      return isAuthenticated() &&
+             request.auth.token.email is string &&
+             request.auth.token.email == correo;
+    }
+
+    function isAssignedTecnico(data) {
+      return isTecnico() &&
+             currentUserId() != null &&
+             data.tecnicoId == currentUserId();
+    }
+
+    function isTicketOwnerCliente(data) {
+      return isCliente() &&
+             currentUserId() != null &&
+             data.clienteId == currentUserId();
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isNonEmptyString(data, field, maxLen) {
+      return field in data &&
+             data[field] is string &&
+             data[field].size() > 0 &&
+             data[field].size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalInt(data, field) {
+      return !(field in data) || data[field] == null || data[field] is int;
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] == null || data[field] is bool;
+    }
+
+    function isOptionalEpochOrTimestamp(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             data[field] is int ||
+             data[field] is float ||
+             data[field] is timestamp;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidRol(rol) {
+      return rol in ['CLIENTE', 'ADMINISTRADOR', 'TECNICO', 'SUPERVISOR'];
+    }
+
+    function isValidEstado(estado) {
+      return estado in [
+        'RECIBIDA',
+        'EN_REVISION',
+        'ASIGNADA',
+        'EN_PROCESO',
+        'PENDIENTE_INFORMACION',
+        'RESUELTA',
+        'CERRADA',
+        'CANCELADA'
+      ];
+    }
+
+    function isValidPrioridad(prioridad) {
+      return prioridad in ['BAJA', 'MEDIA', 'ALTA', 'URGENTE'];
+    }
+
+    function parentSolicitudData(codigo) {
+      return get(/databases/$(database)/documents/solicitudes/$(codigo)).data;
+    }
+
+    function parentSolicitudExists(codigo) {
+      return exists(/databases/$(database)/documents/solicitudes/$(codigo));
+    }
+
+    // ===============================================================
+    // Domain Validators (used in BOTH create and update)
+    // ===============================================================
+
+    function solicitudAllowedFields() {
+      return [
+        'id',
+        'idLocal',
+        'codigoSeguimiento',
+        'titulo',
+        'descripcion',
+        'categoria',
+        'clienteId',
+        'tecnicoId',
+        'estado',
+        'prioridad',
+        'servicioRelacionado',
+        'activoRelacionado',
+        'referencia',
+        'resolucion',
+        'motivoCancelacion',
+        'motivoReapertura',
+        'conformidadCliente',
+        'calificacionCliente',
+        'fechaLimite',
+        'fechaCreacion',
+        'fechaActualizacion',
+        'fechaResolucion',
+        'fechaCierre',
+        'clienteFcmToken',
+        'tecnicoFcmToken',
+        'alertaSla75Enviada',
+        'esSolicitudRemota'
+      ];
+    }
+
+    function isValidSolicitud(data) {
+      return hasOnlyAllowedFields(solicitudAllowedFields()) &&
+             hasRequiredFields(['codigoSeguimiento', 'titulo', 'descripcion', 'referencia', 'estado']) &&
+             isNonEmptyString(data, 'codigoSeguimiento', 64) &&
+             isNonEmptyString(data, 'titulo', 200) &&
+             isNonEmptyString(data, 'descripcion', 10000) &&
+             isNonEmptyString(data, 'referencia', 200) &&
+             data.estado is string && isValidEstado(data.estado) &&
+             isOptionalInt(data, 'id') &&
+             isOptionalInt(data, 'idLocal') &&
+             isOptionalInt(data, 'clienteId') &&
+             isOptionalInt(data, 'tecnicoId') &&
+             isOptionalString(data, 'categoria', 60) &&
+             (!( 'prioridad' in data) || data.prioridad == null || (data.prioridad is string && isValidPrioridad(data.prioridad))) &&
+             isOptionalString(data, 'servicioRelacionado', 200) &&
+             isOptionalString(data, 'activoRelacionado', 500) &&
+             isOptionalString(data, 'resolucion', 10000) &&
+             isOptionalString(data, 'motivoCancelacion', 2000) &&
+             isOptionalString(data, 'motivoReapertura', 2000) &&
+             isOptionalBool(data, 'conformidadCliente') &&
+             (!( 'calificacionCliente' in data) || data.calificacionCliente == null ||
+               (data.calificacionCliente is int && data.calificacionCliente >= 1 && data.calificacionCliente <= 5)) &&
+             isOptionalEpochOrTimestamp(data, 'fechaLimite') &&
+             isOptionalEpochOrTimestamp(data, 'fechaCreacion') &&
+             isOptionalEpochOrTimestamp(data, 'fechaActualizacion') &&
+             isOptionalEpochOrTimestamp(data, 'fechaResolucion') &&
+             isOptionalEpochOrTimestamp(data, 'fechaCierre') &&
+             isOptionalString(data, 'clienteFcmToken', 512) &&
+             isOptionalString(data, 'tecnicoFcmToken', 512) &&
+             isOptionalBool(data, 'alertaSla75Enviada') &&
+             isOptionalBool(data, 'esSolicitudRemota');
+    }
+
+    function historialAllowedFields() {
+      return [
+        'solicitudId',
+        'autorId',
+        'usuarioId',
+        'autorNombre',
+        'autorRol',
+        'perfilUsuario',
+        'mensaje',
+        'comentario',
+        'fecha',
+        'fechaCambio',
+        'esInterno',
+        'esComentarioInterno',
+        'evidenciaAdjunta',
+        'accion'
+      ];
+    }
+
+    function isValidHistorial(data) {
+      return hasOnlyAllowedFields(historialAllowedFields()) &&
+             hasRequiredFields(['esComentarioInterno']) &&
+             data.esComentarioInterno is bool &&
+             isOptionalBool(data, 'esInterno') &&
+             isOptionalInt(data, 'solicitudId') &&
+             isOptionalInt(data, 'autorId') &&
+             isOptionalInt(data, 'usuarioId') &&
+             isOptionalString(data, 'autorNombre', 120) &&
+             (!( 'autorRol' in data) || (data.autorRol is string && isValidRol(data.autorRol))) &&
+             (!( 'perfilUsuario' in data) || (data.perfilUsuario is string && isValidRol(data.perfilUsuario))) &&
+             isOptionalString(data, 'mensaje', 10000) &&
+             isOptionalString(data, 'comentario', 10000) &&
+             isOptionalEpochOrTimestamp(data, 'fecha') &&
+             isOptionalEpochOrTimestamp(data, 'fechaCambio') &&
+             isOptionalString(data, 'evidenciaAdjunta', 2000) &&
+             isOptionalString(data, 'accion', 60);
+    }
+
+    function usuarioAllowedFields() {
+      return [
+        'id',
+        'nombre',
+        'correo',
+        'rol',
+        'empresa',
+        'telefono',
+        'medioContacto',
+        'serviciosAsociados',
+        'plan',
+        'ticketsDisponibles',
+        'estadoSuscripcion',
+        'activo',
+        'debeCambiarPassword',
+        'fechaCreacion',
+        'fechaActualizacion'
+      ];
+    }
+
+    function isValidUsuario(data) {
+      return hasOnlyAllowedFields(usuarioAllowedFields()) &&
+             hasRequiredFields(['nombre', 'correo', 'rol']) &&
+             isOptionalInt(data, 'id') &&
+             isNonEmptyString(data, 'nombre', 120) &&
+             isValidEmail(data.correo) &&
+             data.rol is string && isValidRol(data.rol) &&
+             isOptionalString(data, 'empresa', 150) &&
+             isOptionalString(data, 'telefono', 40) &&
+             isOptionalString(data, 'medioContacto', 50) &&
+             isOptionalString(data, 'serviciosAsociados', 1000) &&
+             isOptionalString(data, 'plan', 40) &&
+             (!( 'ticketsDisponibles' in data) || (data.ticketsDisponibles is int && data.ticketsDisponibles >= 0)) &&
+             isOptionalString(data, 'estadoSuscripcion', 40) &&
+             isOptionalBool(data, 'activo') &&
+             isOptionalBool(data, 'debeCambiarPassword') &&
+             isOptionalEpochOrTimestamp(data, 'fechaCreacion') &&
+             isOptionalEpochOrTimestamp(data, 'fechaActualizacion');
+    }
+
+    // ===============================================================
+    // Collection: solicitudes/{codigo}
+    // ===============================================================
+    match /solicitudes/{codigo} {
+      allow read: if isAuthenticated() && (
+        isAdmin() ||
+        isSupervisor() ||
+        isAssignedTecnico(resource.data) ||
+        isTicketOwnerCliente(resource.data)
+      );
+
+      allow create: if isAuthenticated() &&
+        isValidSolicitud(request.resource.data) &&
+        request.resource.data.codigoSeguimiento == codigo &&
+        request.resource.data.estado == 'RECIBIDA' &&
+        (
+          isAdmin() ||
+          (isCliente() && currentUserId() != null && request.resource.data.clienteId == currentUserId())
+        );
+
+      allow update: if isAuthenticated() &&
+        isValidSolicitud(request.resource.data) &&
+        areImmutableFieldsUnchanged(['codigoSeguimiento', 'fechaCreacion']) &&
+        (
+          isAdmin() ||
+          (isAssignedTecnico(resource.data) &&
+            areImmutableFieldsUnchanged(['clienteId', 'tecnicoId'])) ||
+          (isTicketOwnerCliente(resource.data) &&
+            areImmutableFieldsUnchanged(['clienteId', 'tecnicoId', 'alertaSla75Enviada']))
+        );
+
+      allow delete: if false;
+
+      // =============================================================
+      // Subcollection: solicitudes/{codigo}/historial/{eventoId}
+      // Immutable audit log; internal notes never leak to CLIENTE.
+      // =============================================================
+      match /historial/{eventoId} {
+        allow read: if isAuthenticated() && (
+          isAdmin() ||
+          isSupervisor() ||
+          (isTecnico() && isAssignedTecnico(parentSolicitudData(codigo))) ||
+          (isCliente() &&
+            resource.data.esComentarioInterno == false &&
+            isTicketOwnerCliente(parentSolicitudData(codigo)))
+        );
+
+        allow create: if isAuthenticated() &&
+          parentSolicitudExists(codigo) &&
+          isValidHistorial(request.resource.data) &&
+          (
+            isAdmin() ||
+            (isTecnico() && isAssignedTecnico(parentSolicitudData(codigo))) ||
+            (isCliente() &&
+              isTicketOwnerCliente(parentSolicitudData(codigo)) &&
+              request.resource.data.esComentarioInterno == false &&
+              (!('esInterno' in request.resource.data) || request.resource.data.esInterno == false) &&
+              (!('autorRol' in request.resource.data) || request.resource.data.autorRol == 'CLIENTE') &&
+              (!('perfilUsuario' in request.resource.data) || request.resource.data.perfilUsuario == 'CLIENTE'))
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    // ===============================================================
+    // Collection: usuarios/{correo}
+    // Contains PII: strictly scoped to self, ADMINISTRADOR, or SUPERVISOR.
+    // ===============================================================
+    match /usuarios/{correo} {
+      allow read: if isAuthenticated() && (
+        isOwnerByEmail(correo) ||
+        isAdmin() ||
+        isSupervisor()
+      );
+
+      allow create: if isAdmin() && isValidUsuario(request.resource.data);
+
+      allow delete: if isAdmin();
+
+      allow update: if isAuthenticated() &&
+        isValidUsuario(request.resource.data) &&
+        (
+          isAdmin() ||
+          (isOwnerByEmail(correo) &&
+            areImmutableFieldsUnchanged([
+              'rol',
+              'activo',
+              'plan',
+              'ticketsDisponibles',
+              'estadoSuscripcion',
+              'correo',
+              'id',
+              'debeCambiarPassword',
+              'fechaCreacion',
+              'serviciosAsociados'
+            ]) &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'nombre',
+              'empresa',
+              'telefono',
+              'medioContacto',
+              'fechaActualizacion'
+            ]))
+        );
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

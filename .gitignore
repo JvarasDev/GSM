@@ -1,0 +1,104 @@
+# ====================================================================
+# Android Studio & IntelliJ IDEA
+# ====================================================================
+*.iml
+.gradle
+.idea/
+.kotlin/
+/local.properties
+*/local.properties
+local.properties
+/captures
+.externalNativeBuild
+.cxx
+*.hprof
+
+# ====================================================================
+# Android Build Outputs & Binarios Firmados (NUNCA SUBIR)
+# ====================================================================
+build/
+*/build/
+/build
+app/build/
+app/release/
+app/debug/
+output-metadata.json
+*.apk
+*.apks
+*.aab
+
+# ====================================================================
+# Credenciales, Secretos y Llaves de Firma (NUNCA SUBIR A GIT)
+# ====================================================================
+# Google Services & Firebase
+google-services.json
+*/google-services.json
+GoogleService-Info.plist
+*/GoogleService-Info.plist
+firebase-service-account*.json
+service-account*.json
+*adminsdk*.json
+
+# Keystores y Certificados de Firma
+keystore/
+keyProduccion/
+**/keyProduccion/
+**/keyProd
+*.jks
+*.keystore
+*.key
+*.p8
+*.p12
+*.pem
+*.pk8
+*.pfx
+*.cer
+*.crt
+
+# Secretos Locales y Variables de Entorno
+secrets.properties
+*/secrets.properties
+*.env
+*.env.*
+*.env.local
+!*.env.example
+!**/*.example
+
+# ====================================================================
+# Herramientas de Desarrollo y Logs
+# ====================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.claude/
+.agents/
+AGENTS.md
+agent/
+skills-lock.json
+
+# Bases de datos SQLite locales y temporales
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# ====================================================================
+# Web App (Next.js / Node) & Firebase Functions
+# ====================================================================
+web/node_modules/
+web/.next/
+web/.env*
+!web/.env.example
+web/out/
+web/build/
+node_modules/
+functions/node_modules/
+functions/.env*
+!functions/.env.example
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+*.bak
+*.tmp
