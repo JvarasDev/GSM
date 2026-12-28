@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gsm.R
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import kotlinx.coroutines.delay
 
 /**
@@ -79,7 +79,7 @@ fun SplashScreen(
                 modifier = Modifier
                     .width(140.dp)
                     .height(3.dp),
-                color = TeamworkBlue,
+                color = GsmBlue,
                 trackColor = Color.White.copy(alpha = 0.2f)
             )
 

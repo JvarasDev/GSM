@@ -1,22 +1,22 @@
-# Especificación de Diseño: AppShell Corporativo Estilo Teamwork.com para GSM-WEB
+# Especificación de Diseño: AppShell Corporativo para GSM-WEB
 
 **Documento ID:** `EGM-SPEC-2026-001`  
 **Estado:** Borrador listo para revisión  
 **Autor:** Juan Varas  
-**Objetivo:** Transformar el área de trabajo interna de `GSM-WEB` (`/tickets`, `/empresas`, `/inbox`) adoptando el layout de alta densidad, navegación y jerarquía de **Teamwork.com** adaptado a la identidad de GSM.
+**Objetivo:** Transformar el área de trabajo interna de `GSM-WEB` (`/tickets`, `/empresas`, `/inbox`) adoptando un layout de alta densidad, navegación y jerarquía corporativa adaptada a la identidad de GSM.
 
 ---
 
 ## 1. Motivación y Visión
 
-Los paneles actuales de la plataforma web presentan una visual clásica centrada únicamente en tickets individuales. Para lograr un producto a nivel de un SaaS corporativo publicable en LinkedIn, se implementa:
+Los paneles actuales de la plataforma web presentan una visual clásica centrada únicamente en tickets individuales. Para lograr un producto a nivel de un SaaS corporativo, se implementa:
 1. **Jerarquía Multi-Tenancy Empresarial:**
-   - Cada **Empresa Cliente** (equivalente a *Projects* en Teamwork) agrupa múltiples **Departamentos** (TI, Finanzas, Operaciones, Marketing, etc.).
+   - Cada **Empresa Cliente** (espacio de proyecto) agrupa múltiples **Departamentos** (TI, Finanzas, Operaciones, Marketing, etc.).
    - Los tickets y solicitudes pertenecen a un departamento específico dentro de una empresa.
-2. **Layout Estilo Teamwork.com:**
+2. **Layout Corporativo de Alta Densidad:**
    - **Header Superior Oscuro (`#0A0D14` / `#111827`):** Logo GSM, buscador omnibox con atajo `Ctrl + K`, notificaciones, temporizador y menú de perfil.
    - **Sidebar Izquierdo Claro (`#FFFFFF` con border `gray-200`):** Botón protagonista `+ Quick add`, secciones *Manage* (Empresas/Projects, Tickets, Clientes, Personas) y *Plan & Insights*.
-   - **Subheader con Tabs Contextuales:** Pestañas estilo Teamwork (*Overview*, *Tasks/Tickets*, *Messages*, *Time*, *Files*, *People*).
+   - **Subheader con Tabs Contextuales:** Pestañas contextuales (*Overview*, *Tasks/Tickets*, *Messages*, *Time*, *Files*, *People*).
 
 ---
 
@@ -77,7 +77,7 @@ erDiagram
    - Topbar oscura con `QuickCommandPalette` (`Ctrl + K`).
    - Sidebar retráctil con iconos `lucide-react`.
 2. `src/components/workspaces/EmpresasListView.tsx`:
-   - Tabla idéntica a la captura de Teamwork: columna *Name*, *Type (Plan SLA)*, *Client*, *Owner*, *Start date*, *Due date*.
+   - Tabla de gestión empresarial: columna *Name*, *Type (Plan SLA)*, *Client*, *Owner*, *Start date*, *Due date*.
    - Árbol lateral izquierdo con categorías y departamentos.
 3. `src/components/workspaces/DepartamentosWidget.tsx`:
    - Selector y gestor de departamentos por empresa.

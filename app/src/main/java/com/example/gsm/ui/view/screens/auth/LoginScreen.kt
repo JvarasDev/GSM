@@ -38,10 +38,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.gsm.R
 import com.example.gsm.data.model.RolUsuario
-import com.example.gsm.ui.theme.AppleGroupedBg
-import com.example.gsm.ui.theme.AppleLabelPrimary
-import com.example.gsm.ui.theme.AppleLabelSecondary
-import com.example.gsm.ui.theme.AppleSeparator
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmLabelPrimary
+import com.example.gsm.ui.theme.GsmLabelSecondary
+import com.example.gsm.ui.theme.GsmSeparator
 import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.theme.GsmBlueTint
 import com.example.gsm.ui.theme.GsmOrangeBg
@@ -53,21 +53,21 @@ import com.example.gsm.ui.theme.GsmTealText
 import com.example.gsm.ui.view.components.shakeOnError
 import com.example.gsm.ui.viewmodel.AuthViewModel
 
-private val SlateBackground = AppleGroupedBg
+private val SlateBackground = GsmGroupedBg
 private val BrandBlue = GsmBlue
-private val BorderSubtle = AppleSeparator
-private val TextDark = AppleLabelPrimary
-private val TextMuted = AppleLabelSecondary
+private val BorderSubtle = GsmSeparator
+private val TextDark = GsmLabelPrimary
+private val TextMuted = GsmLabelSecondary
 
 @Composable
 private fun modernInputColors() = OutlinedTextFieldDefaults.colors(
     focusedContainerColor = Color.White,
-    unfocusedContainerColor = AppleGroupedBg,
+    unfocusedContainerColor = GsmGroupedBg,
     focusedBorderColor = BrandBlue,
     unfocusedBorderColor = Color.Transparent,
     cursorColor = BrandBlue,
     focusedLeadingIconColor = BrandBlue,
-    unfocusedLeadingIconColor = AppleLabelSecondary
+    unfocusedLeadingIconColor = GsmLabelSecondary
 )
 
 @Composable

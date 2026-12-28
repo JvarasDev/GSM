@@ -13,7 +13,7 @@ import androidx.compose.ui.text.style.TextOverflow
 
 /**
  * Componente reutilizable para el encabezado superior de las pantallas.
- * Estilo híbrido Apple (Large Title / Navigation Bar) + Teamwork Desk.
+ * Estilo GSM (Large Title / Navigation Bar).
  */
 @Composable
 fun EncabezadoPantalla(
@@ -35,7 +35,7 @@ fun EncabezadoPantalla(
             modifier = Modifier.weight(1f, fill = false)
         )
 
-        // Botón de retroceso limpio estilo iOS (FilledTonal suave o TextButton)
+        // Botón de retroceso limpio (FilledTonal suave o TextButton)
         FilledTonalButton(
             onClick = alHacerClicDerecho,
             shape = CircleShape,

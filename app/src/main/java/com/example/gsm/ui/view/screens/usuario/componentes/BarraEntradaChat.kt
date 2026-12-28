@@ -1,4 +1,5 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmBlue
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -8,9 +9,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import com.example.gsm.ui.view.components.GsmMenu
+import com.example.gsm.ui.view.components.GsmMenuItem
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,13 +83,13 @@ fun BarraEntradaChat(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = if (esNotaInterna) Icons.Filled.Lock else Icons.Filled.Public,
+                                imageVector = if (esNotaInterna) Icons.Rounded.Lock else Icons.Rounded.Public,
                                 contentDescription = null,
                                 tint = if (esNotaInterna) Color(0xFFB54708) else Color(0xFF64748B),
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
-                                text = if (esNotaInterna) "Modo: Nota Interna 🔒 (Oculto al cliente)" else "Modo: Respuesta Pública 🌐",
+                                text = if (esNotaInterna) "Nota interna (oculta al cliente)" else "Respuesta pública",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = if (esNotaInterna) Color(0xFFB54708) else Color(0xFF64748B),
@@ -122,7 +125,7 @@ fun BarraEntradaChat(
                                     .clip(RoundedCornerShape(8.dp))
                             )
                         } else {
-                            Icon(Icons.Filled.Image, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(24.dp))
+                            Icon(Icons.Rounded.Image, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(24.dp))
                         }
 
                         Column(modifier = Modifier.weight(1f)) {
@@ -141,7 +144,7 @@ fun BarraEntradaChat(
                         }
 
                         IconButton(onClick = onQuitarEvidencia, modifier = Modifier.size(28.dp)) {
-                            Icon(Icons.Filled.Close, contentDescription = "Quitar foto", tint = Color.Gray, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Close, contentDescription = "Quitar foto", tint = Color.Gray, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -155,11 +158,11 @@ fun BarraEntradaChat(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     val plantillas = listOf(
-                        "Revisando requerimiento 🔍",
-                        "Favor enviar captura de pantalla 📸",
-                        "El servicio ha sido restablecido ✅",
-                        "Todo probado y funcionando ok 👍",
-                        "¿Podrías confirmar funcionamiento? 💬"
+                        "Revisando requerimiento",
+                        "Favor enviar captura de pantalla",
+                        "Servicio restablecido",
+                        "Probado y funcionando",
+                        "¿Podrías confirmar?"
                     )
                     plantillas.forEach { plantilla ->
                         Surface(
@@ -192,39 +195,42 @@ fun BarraEntradaChat(
                     Surface(
                         onClick = { menuAccionesAbierto = true },
                         shape = CircleShape,
-                        color = if (mostrarPlantillasRapidas) TeamworkBlue.copy(alpha = 0.14f) else Color(0xFFF1F5F9),
+                        color = if (mostrarPlantillasRapidas) GsmBlue.copy(alpha = 0.14f) else Color(0xFFF1F5F9),
                         modifier = Modifier.size(40.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Filled.Add,
+                                imageVector = Icons.Rounded.Add,
                                 contentDescription = "Más acciones",
-                                tint = if (mostrarPlantillasRapidas) TeamworkBlue else Color(0xFF475569),
+                                tint = if (mostrarPlantillasRapidas) GsmBlue else Color(0xFF475569),
                                 modifier = Modifier.size(22.dp)
                             )
                         }
                     }
 
-                    DropdownMenu(expanded = menuAccionesAbierto, onDismissRequest = { menuAccionesAbierto = false }) {
-                        DropdownMenuItem(
-                            text = { Text("Respuestas rápidas") },
-                            leadingIcon = { Icon(Icons.Filled.Bolt, contentDescription = null, tint = TeamworkBlue) },
+                    GsmMenu(expanded = menuAccionesAbierto, onDismissRequest = { menuAccionesAbierto = false }) {
+                        GsmMenuItem(
+                            texto = "Respuestas rápidas",
+                            icono = Icons.Rounded.Bolt,
+                            seleccionado = mostrarPlantillasRapidas,
                             onClick = {
                                 menuAccionesAbierto = false
                                 mostrarPlantillasRapidas = !mostrarPlantillasRapidas
                             }
                         )
-                        DropdownMenuItem(
-                            text = { Text("Tomar foto") },
-                            leadingIcon = { Icon(Icons.Filled.CameraAlt, contentDescription = null, tint = Color(0xFF475569)) },
+                        GsmMenuItem(
+                            texto = "Tomar foto",
+                            icono = Icons.Rounded.CameraAlt,
+                            colorIcono = Color(0xFF475569),
                             onClick = {
                                 menuAccionesAbierto = false
                                 onTomarFoto()
                             }
                         )
-                        DropdownMenuItem(
-                            text = { Text("Adjuntar imagen") },
-                            leadingIcon = { Icon(Icons.Filled.AttachFile, contentDescription = null, tint = Color(0xFF475569)) },
+                        GsmMenuItem(
+                            texto = "Adjuntar imagen",
+                            icono = Icons.Rounded.AttachFile,
+                            colorIcono = Color(0xFF475569),
                             onClick = {
                                 menuAccionesAbierto = false
                                 onAdjuntarImagen()
@@ -261,7 +267,7 @@ fun BarraEntradaChat(
                     onClick = { if (puedeEnviar) onEnviar() },
                     enabled = puedeEnviar,
                     shape = CircleShape,
-                    color = if (puedeEnviar) (if (esNotaInterna) Color(0xFFD97706) else TeamworkBlue) else Color(0xFFCBD5E1),
+                    color = if (puedeEnviar) (if (esNotaInterna) Color(0xFFD97706) else GsmBlue) else Color(0xFFCBD5E1),
                     shadowElevation = if (puedeEnviar) 2.dp else 0.dp,
                     modifier = Modifier
                         .padding(bottom = 2.dp)
@@ -271,7 +277,7 @@ fun BarraEntradaChat(
                         if (enviando) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
                         } else {
-                            Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Enviar mensaje", tint = Color.White, modifier = Modifier.size(20.dp))
+                            Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "Enviar mensaje", tint = Color.White, modifier = Modifier.size(20.dp))
                         }
                     }
                 }

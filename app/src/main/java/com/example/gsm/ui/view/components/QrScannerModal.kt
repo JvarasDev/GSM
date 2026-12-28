@@ -73,12 +73,12 @@ import kotlinx.coroutines.delay
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
-private val AppleGreen = Color(0xFF34C759)
+private val GsmScanGreen = Color(0xFF34C759)
 
 /**
- * Escáner QR estilo iOS Code Scanner:
+ * Escáner QR de alta precisión:
  * - Visor edge-to-edge con máscara translúcida y ventana recortada real (`BlendMode.Clear`).
- * - 4 esquinas animadas que respiran y se contraen en verde Apple al bloquear el QR.
+ * - 4 esquinas animadas que respiran y se contraen en verde de confirmación al bloquear el QR.
  * - Controles circulares flotantes: Cerrar, Leer desde Galería (ML Kit) y Linterna.
  */
 @Composable
@@ -96,7 +96,7 @@ fun QrScannerModal(
 
     val detectado = codigoDetectadoPendiente != null
     val colorMarco by animateColorAsState(
-        targetValue = if (detectado) AppleGreen else Color.White,
+        targetValue = if (detectado) GsmScanGreen else Color.White,
         animationSpec = tween(180),
         label = "colorMarcoQr"
     )
@@ -128,7 +128,7 @@ fun QrScannerModal(
         }
     }
 
-    // Lectura de QR desde una imagen de la galería (ej. captura enviada por WhatsApp)
+    // Lectura de QR desde una imagen de la galería (ej. captura enviada por mensajería)
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
@@ -222,7 +222,7 @@ fun QrScannerModal(
                     )
                 }
 
-                // 4 esquinas redondeadas independientes que respiran y se bloquean en verde Apple
+                // 4 esquinas redondeadas independientes que respiran y se bloquean en verde de confirmación
                 Canvas(
                     modifier = Modifier
                         .size(252.dp)
@@ -274,7 +274,7 @@ fun QrScannerModal(
                         enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.85f),
                         exit = fadeOut(tween(100))
                     ) {
-                        Surface(shape = CircleShape, color = AppleGreen) {
+                        Surface(shape = CircleShape, color = GsmScanGreen) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -342,7 +342,7 @@ fun QrScannerModal(
                 }
             }
 
-            // Controles circulares flotantes estilo iOS Camera (Cerrar | Título | Galería + Linterna)
+            // Controles circulares flotantes flotantes (Cerrar | Título | Galería + Linterna)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

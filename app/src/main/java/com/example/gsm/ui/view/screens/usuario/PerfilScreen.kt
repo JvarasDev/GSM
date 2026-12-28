@@ -25,20 +25,22 @@ import androidx.compose.ui.unit.dp
 import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.data.model.Usuario
-import androidx.compose.material.icons.rounded.Logout
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.ui.platform.LocalContext
+import com.example.gsm.util.GsmNotificationHelper
 import com.example.gsm.ui.theme.GsmRedBg
 import com.example.gsm.ui.theme.GsmRedText
 import com.example.gsm.ui.view.components.GsmDialog
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.PurpleBadgeBg
 import com.example.gsm.ui.view.screens.usuario.componentes.PurpleBadgeText
 import com.example.gsm.ui.view.screens.usuario.componentes.SeccionTitulo
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.AuthViewModel
 import kotlinx.coroutines.launch
 
 /**
- * Pestaña de Perfil estilo iOS Settings.
+ * Pestaña de Perfil de ajustes agrupados.
  * Agrupa datos de contacto, accesos a cuenta/archivo/empresa y edición en ModalBottomSheet.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -81,7 +83,7 @@ fun PerfilScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
     ) {
         Column(
             modifier = Modifier
@@ -93,7 +95,7 @@ fun PerfilScreen(
             // 1. CABECERA LIMPIA CON INICIALES Y ROL
             Surface(
                 shape = CircleShape,
-                color = TeamworkBlue.copy(alpha = 0.14f),
+                color = GsmBlue.copy(alpha = 0.14f),
                 modifier = Modifier.size(80.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -101,7 +103,7 @@ fun PerfilScreen(
                         text = iniciales,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
-                        color = TeamworkBlue
+                        color = GsmBlue
                     )
                 }
             }
@@ -122,11 +124,11 @@ fun PerfilScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Surface(color = TeamworkBlue.copy(alpha = 0.10f), shape = CircleShape) {
+            Surface(color = GsmBlue.copy(alpha = 0.10f), shape = CircleShape) {
                 Text(
                     text = etiquetaRol,
                     style = MaterialTheme.typography.labelMedium,
-                    color = TeamworkBlue,
+                    color = GsmBlue,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                 )
@@ -146,9 +148,9 @@ fun PerfilScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     FilaDatoPerfil("Empresa", usuario.empresa?.takeIf { it.isNotBlank() } ?: "Sin especificar")
-                    HorizontalDivider(color = AppleBackground)
+                    HorizontalDivider(color = GsmGroupedBg)
                     FilaDatoPerfil("Teléfono", usuario.telefono?.takeIf { it.isNotBlank() } ?: "No registrado")
-                    HorizontalDivider(color = AppleBackground)
+                    HorizontalDivider(color = GsmGroupedBg)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -165,12 +167,12 @@ fun PerfilScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Icon(Icons.Filled.Edit, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(17.dp))
+                        Icon(Icons.Filled.Edit, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(17.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "Editar datos y contraseña",
                             style = MaterialTheme.typography.titleSmall,
-                            color = TeamworkBlue,
+                            color = GsmBlue,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -200,17 +202,17 @@ fun PerfilScreen(
                         onClick = alIrAPlanes
                     )
                     if (usuario.rol == RolUsuario.CLIENTE && !usuario.empresa.isNullOrBlank()) {
-                        HorizontalDivider(color = AppleBackground, modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(color = GsmGroupedBg, modifier = Modifier.padding(horizontal = 16.dp))
                         FilaMenuPerfil(
                             icono = Icons.Filled.Group,
-                            colorIcono = TeamworkBlue,
-                            fondoIcono = TeamworkBlue.copy(alpha = 0.12f),
+                            colorIcono = GsmBlue,
+                            fondoIcono = GsmBlue.copy(alpha = 0.12f),
                             titulo = "Mi Empresa y Equipo",
                             subtitulo = "Colaboradores de ${usuario.empresa}",
                             onClick = alIrAMiEmpresa
                         )
                     }
-                    HorizontalDivider(color = AppleBackground, modifier = Modifier.padding(horizontal = 16.dp))
+                    HorizontalDivider(color = GsmGroupedBg, modifier = Modifier.padding(horizontal = 16.dp))
                     FilaMenuPerfil(
                         icono = Icons.Filled.Inventory2,
                         colorIcono = Color(0xFF475569),
@@ -244,11 +246,11 @@ fun PerfilScreen(
                             onClick = alIrADashboard
                         )
                         if (politicaRol.puedeGestionarUsuarios()) {
-                            HorizontalDivider(color = AppleBackground, modifier = Modifier.padding(horizontal = 16.dp))
+                            HorizontalDivider(color = GsmGroupedBg, modifier = Modifier.padding(horizontal = 16.dp))
                             FilaMenuPerfil(
                                 icono = Icons.Filled.ManageAccounts,
-                                colorIcono = TeamworkBlue,
-                                fondoIcono = TeamworkBlue.copy(alpha = 0.12f),
+                                colorIcono = GsmBlue,
+                                fondoIcono = GsmBlue.copy(alpha = 0.12f),
                                 titulo = "Administrar Usuarios y Roles",
                                 subtitulo = "Cuentas, reseteo de claves y altas",
                                 onClick = alIrAGestionUsuarios
@@ -258,9 +260,44 @@ fun PerfilScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(18.dp))
+
+            // 4.5 PREFERENCIAS DE NOTIFICACIONES (persistidas localmente)
+            val contextPrefs = LocalContext.current
+            val notifPrefs = remember {
+                contextPrefs.getSharedPreferences(GsmNotificationHelper.PREFS_NOTIFICACIONES, android.content.Context.MODE_PRIVATE)
+            }
+            var chatNotif by remember { mutableStateOf(notifPrefs.getBoolean(GsmNotificationHelper.PREF_CHAT_HABILITADO, true)) }
+            var ticketsNotif by remember { mutableStateOf(notifPrefs.getBoolean(GsmNotificationHelper.PREF_TICKETS_HABILITADO, true)) }
+            var slaNotif by remember { mutableStateOf(notifPrefs.getBoolean(GsmNotificationHelper.PREF_SLA_HABILITADO, true)) }
+
+            Box(modifier = Modifier.fillMaxWidth()) { SeccionTitulo("Notificaciones") }
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                    FilaSwitchNotificacion("Mensajes de chat", "Respuestas en tiempo real", chatNotif) {
+                        chatNotif = it
+                        notifPrefs.edit().putBoolean(GsmNotificationHelper.PREF_CHAT_HABILITADO, it).apply()
+                    }
+                    HorizontalDivider(thickness = 0.5.dp, color = GsmGroupedBg)
+                    FilaSwitchNotificacion("Actualizaciones de ticket", "Asignaciones y cambios de estado", ticketsNotif) {
+                        ticketsNotif = it
+                        notifPrefs.edit().putBoolean(GsmNotificationHelper.PREF_TICKETS_HABILITADO, it).apply()
+                    }
+                    HorizontalDivider(thickness = 0.5.dp, color = GsmGroupedBg)
+                    FilaSwitchNotificacion("Alertas preventivas SLA", "Avisos al 75% del plazo", slaNotif) {
+                        slaNotif = it
+                        notifPrefs.edit().putBoolean(GsmNotificationHelper.PREF_SLA_HABILITADO, it).apply()
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(22.dp))
 
-            // 5. CERRAR SESIÓN (fila destructiva agrupada estilo iOS Settings con confirmación)
+            // 5. CERRAR SESIÓN (fila destructiva agrupada de ajustes agrupados con confirmación)
             Surface(
                 onClick = { mostrarConfirmarSalida = true },
                 shape = RoundedCornerShape(16.dp),
@@ -276,7 +313,7 @@ fun PerfilScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Logout,
+                        imageVector = Icons.AutoMirrored.Rounded.Logout,
                         contentDescription = null,
                         tint = GsmRedText,
                         modifier = Modifier.size(19.dp)
@@ -304,7 +341,7 @@ fun PerfilScreen(
 
     if (mostrarConfirmarSalida) {
         GsmDialog(
-            icono = Icons.Rounded.Logout,
+            icono = Icons.AutoMirrored.Rounded.Logout,
             colorIcono = GsmRedText,
             fondoIcono = GsmRedBg,
             titulo = "¿Cerrar sesión?",
@@ -392,12 +429,12 @@ fun PerfilScreen(
                         imageVector = if (cambiarPassExpandido) Icons.Filled.ExpandLess else Icons.Filled.Lock,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = TeamworkBlue
+                        tint = GsmBlue
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (cambiarPassExpandido) "Ocultar cambio de contraseña" else "Cambiar contraseña",
-                        color = TeamworkBlue,
+                        color = GsmBlue,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -465,7 +502,7 @@ fun PerfilScreen(
                             )
                         },
                         enabled = !authVm.guardandoPerfil,
-                        colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1.4f)
@@ -530,7 +567,7 @@ private fun FilaMenuPerfil(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (!badgeTexto.isNullOrBlank()) {
-                Surface(shape = CircleShape, color = AppleBackground) {
+                Surface(shape = CircleShape, color = GsmGroupedBg) {
                     Text(
                         text = badgeTexto,
                         style = MaterialTheme.typography.labelSmall,
@@ -563,6 +600,32 @@ private fun FilaDatoPerfil(etiqueta: String, valor: String) {
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
             color = Color(0xFF1C1C1E)
+        )
+    }
+}
+
+@Composable
+private fun FilaSwitchNotificacion(
+    titulo: String,
+    subtitulo: String,
+    activo: Boolean,
+    onCambio: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(titulo, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+            Text(subtitulo, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(
+            checked = activo,
+            onCheckedChange = onCambio,
+            colors = SwitchDefaults.colors(checkedTrackColor = GsmBlue)
         )
     }
 }

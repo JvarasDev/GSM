@@ -16,65 +16,68 @@ import com.example.gsm.MainActivity
 import com.example.gsm.R
 
 /**
- * Gestor de Notificaciones Nativas y Canales de Sistema para GSM (KISS & Android Best Practices).
- * Soporta Android 8.0+ (Canales) y Android 13+ (Permisos en tiempo de ejecución POST_NOTIFICATIONS).
+ * Gestor de Notificaciones Nativas y Canales de Sistema para GSM.
+ * - Canales separados: Tickets, Chat y Alertas SLA.
+ * - Agrupación por ticket (`setGroup`) y Deep Link directo a `chat` o `detalle`.
+ * - Supresión en primer plano si el usuario ya está mirando ese mismo chat.
+ * - Respeta preferencias locales de `gsm_notif_prefs`.
  */
 object GsmNotificationHelper {
 
     private const val TAG = "GsmNotificationHelper"
 
-    // Canales de Notificación
+    const val PREFS_NOTIFICACIONES = "gsm_notif_prefs"
+    const val PREF_CHAT_HABILITADO = "chat_enabled"
+    const val PREF_TICKETS_HABILITADO = "tickets_enabled"
+    const val PREF_SLA_HABILITADO = "sla_enabled"
+
     const val CHANNEL_ID_TICKETS = "gsm_channel_tickets"
     const val CHANNEL_NAME_TICKETS = "Actualizaciones de Tickets GSM"
-    const val CHANNEL_DESC_TICKETS = "Notificaciones de cambios de estado, asignaciones y resolución de soporte"
+    const val CHANNEL_DESC_TICKETS = "Cambios de estado, asignaciones y resolución de soporte"
 
     const val CHANNEL_ID_CHAT = "gsm_channel_chat"
     const val CHANNEL_NAME_CHAT = "Mensajes y Chat GSM"
-    const val CHANNEL_DESC_CHAT = "Notificaciones de respuestas y mensajes de soporte en tiempo real"
+    const val CHANNEL_DESC_CHAT = "Respuestas y mensajes de soporte en tiempo real"
 
-    // Claves de Intención para Navegación Profunda
+    const val CHANNEL_ID_SLA = "gsm_channel_sla"
+    const val CHANNEL_NAME_SLA = "Alertas Preventivas SLA"
+    const val CHANNEL_DESC_SLA = "Avisos cuando un ticket supera el 75% de su plazo límite"
+
+    // Claves de Intent para Deep Link
     const val EXTRA_SOLICITUD_ID = "solicitud_id"
     const val EXTRA_CODIGO_TICKET = "codigo_ticket"
+    const val EXTRA_DESTINO = "destino"
+    const val DESTINO_CHAT = "chat"
+    const val DESTINO_DETALLE = "detalle"
 
-    /**
-     * Registra los canales oficiales en el NotificationManager del sistema operativo.
-     * Requerido a partir de Android 8.0 (API 26).
-     */
+    // ID del ticket cuyo chat está visible actualmente (evita alertas duplicadas en primer plano)
+    @Volatile
+    var ticketChatActivoId: Int = 0
+
     fun crearCanalesNotificacion(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val notificationManager = context.getSystemService(NotificationManager::class.java) ?: return
-
-            // 1. Canal para tickets y eventos de soporte
-            val canalTickets = NotificationChannel(
-                CHANNEL_ID_TICKETS,
-                CHANNEL_NAME_TICKETS,
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = CHANNEL_DESC_TICKETS
-                enableVibration(true)
-                setShowBadge(true)
-            }
-
-            // 2. Canal para mensajes y chat directo
-            val canalChat = NotificationChannel(
-                CHANNEL_ID_CHAT,
-                CHANNEL_NAME_CHAT,
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = CHANNEL_DESC_CHAT
-                enableVibration(true)
-                setShowBadge(true)
-            }
-
-            notificationManager.createNotificationChannel(canalTickets)
-            notificationManager.createNotificationChannel(canalChat)
-            Log.d(TAG, "Canales de notificación nativos creados correctamente.")
+            val nm = context.getSystemService(NotificationManager::class.java) ?: return
+            val canales = listOf(
+                NotificationChannel(CHANNEL_ID_TICKETS, CHANNEL_NAME_TICKETS, NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = CHANNEL_DESC_TICKETS
+                    enableVibration(true)
+                    setShowBadge(true)
+                },
+                NotificationChannel(CHANNEL_ID_CHAT, CHANNEL_NAME_CHAT, NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = CHANNEL_DESC_CHAT
+                    enableVibration(true)
+                    setShowBadge(true)
+                },
+                NotificationChannel(CHANNEL_ID_SLA, CHANNEL_NAME_SLA, NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = CHANNEL_DESC_SLA
+                    enableVibration(true)
+                    setShowBadge(true)
+                }
+            )
+            canales.forEach { nm.createNotificationChannel(it) }
         }
     }
 
-    /**
-     * Muestra una notificación emergente nativa (Heads-up) en la barra de estado de Android.
-     */
     fun mostrarNotificacionNativa(
         context: Context,
         titulo: String,
@@ -82,27 +85,41 @@ object GsmNotificationHelper {
         solicitudId: Int = 0,
         codigoTicket: String? = null,
         esChat: Boolean = false,
+        esSla: Boolean = false,
         notificacionId: Int = (System.currentTimeMillis() % 100000).toInt()
     ) {
-        // En Android 13+ (API 33+) verificamos permiso en ejecución
+        // 1. Supresión inteligente si el usuario ya está leyendo este chat
+        if (esChat && solicitudId > 0 && solicitudId == ticketChatActivoId) {
+            return
+        }
+
+        // 2. Respeta preferencias configuradas en Perfil
+        val prefs = context.getSharedPreferences(PREFS_NOTIFICACIONES, Context.MODE_PRIVATE)
+        val permitida = when {
+            esChat -> prefs.getBoolean(PREF_CHAT_HABILITADO, true)
+            esSla -> prefs.getBoolean(PREF_SLA_HABILITADO, true)
+            else -> prefs.getBoolean(PREF_TICKETS_HABILITADO, true)
+        }
+        if (!permitida) return
+
+        // 3. Permiso Android 13+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val permiso = ActivityCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            )
-            if (permiso != PackageManager.PERMISSION_GRANTED) {
-                Log.w(TAG, "Permiso POST_NOTIFICATIONS no concedido. Se omite notificación nativa.")
-                return
-            }
+            val permiso = ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            if (permiso != PackageManager.PERMISSION_GRANTED) return
         }
 
         try {
-            val canalId = if (esChat) CHANNEL_ID_CHAT else CHANNEL_ID_TICKETS
+            val canalId = when {
+                esChat -> CHANNEL_ID_CHAT
+                esSla -> CHANNEL_ID_SLA
+                else -> CHANNEL_ID_TICKETS
+            }
+            val destino = if (esChat) DESTINO_CHAT else DESTINO_DETALLE
 
-            // Intent para abrir MainActivity y dirigir al ticket correspondiente
             val intent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 putExtra(EXTRA_SOLICITUD_ID, solicitudId)
+                putExtra(EXTRA_DESTINO, destino)
                 if (!codigoTicket.isNullOrBlank()) {
                     putExtra(EXTRA_CODIGO_TICKET, codigoTicket)
                 }
@@ -124,9 +141,14 @@ object GsmNotificationHelper {
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent)
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
+                .apply {
+                    if (solicitudId > 0) {
+                        setGroup("gsm_ticket_$solicitudId")
+                    }
+                    setCategory(if (esChat) NotificationCompat.CATEGORY_MESSAGE else NotificationCompat.CATEGORY_STATUS)
+                }
 
             NotificationManagerCompat.from(context).notify(notificacionId, builder.build())
-            Log.d(TAG, "Notificación nativa enviada: id=$notificacionId | canal=$canalId | titulo=$titulo")
         } catch (e: Exception) {
             Log.e(TAG, "Error al mostrar notificación nativa: ${e.message}", e)
         }

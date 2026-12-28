@@ -1,4 +1,5 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmBlue
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
@@ -32,7 +33,7 @@ fun TarjetaPlanItem(
 ) {
     val colorBorde = when {
         esActivo -> Color(0xFF10B981)
-        esSeleccionado -> TeamworkBlue
+        esSeleccionado -> GsmBlue
         else -> Color(0xFFE2E8F0)
     }
 
@@ -127,7 +128,7 @@ fun TarjetaPlanItem(
                     Button(
                         onClick = onContratarFlow,
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = if (plan.esRecomendado) TeamworkBlue else Color(0xFF0F172A)),
+                        colors = ButtonDefaults.buttonColors(containerColor = if (plan.esRecomendado) GsmBlue else Color(0xFF0F172A)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Filled.Payment, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -182,9 +183,9 @@ fun ModalCheckoutFlow(
         containerColor = Color.White,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Surface(shape = CircleShape, color = TeamworkBlue.copy(alpha = 0.12f), modifier = Modifier.size(36.dp)) {
+                Surface(shape = CircleShape, color = GsmBlue.copy(alpha = 0.12f), modifier = Modifier.size(36.dp)) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.Payment, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Filled.Payment, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(20.dp))
                     }
                 }
                 Column {
@@ -217,7 +218,7 @@ fun ModalCheckoutFlow(
                         HorizontalDivider(color = Color(0xFFE2E8F0), modifier = Modifier.padding(vertical = 4.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Text("Total a Pagar:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
-                            Text(montoTotalTexto, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = TeamworkBlue)
+                            Text(montoTotalTexto, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = GsmBlue)
                         }
                     }
                 }
@@ -225,16 +226,16 @@ fun ModalCheckoutFlow(
                 Text("Selecciona medio de pago en Flow:", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Color(0xFF475569))
 
                 listOf(
-                    "WEBPAY" to "💳 Webpay Plus (Crédito y Débito)",
-                    "MACH" to "⚡ MACH Pagos",
-                    "KHIPU" to "🏦 Khipu (Transferencia en línea)",
-                    "SERVIPAG" to "🧾 Servipag"
+                    "TARJETA" to "Tarjeta (Crédito y Débito)",
+                    "BILLETERA" to "Billetera digital",
+                    "TRANSFERENCIA" to "Transferencia en línea",
+                    "CUPON" to "Cupón de pago"
                 ).forEach { (id, label) ->
                     Surface(
                         onClick = { onMetodoPagoChange(id) },
                         shape = RoundedCornerShape(10.dp),
                         color = if (metodoPagoSeleccionado == id) Color(0xFFEFF6FF) else Color(0xFFF8FAFC),
-                        border = BorderStroke(1.dp, if (metodoPagoSeleccionado == id) TeamworkBlue else Color(0xFFE2E8F0)),
+                        border = BorderStroke(1.dp, if (metodoPagoSeleccionado == id) GsmBlue else Color(0xFFE2E8F0)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -246,12 +247,12 @@ fun ModalCheckoutFlow(
                                 text = label,
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = if (metodoPagoSeleccionado == id) FontWeight.Bold else FontWeight.Normal,
-                                color = if (metodoPagoSeleccionado == id) TeamworkBlue else Color(0xFF1E293B)
+                                color = if (metodoPagoSeleccionado == id) GsmBlue else Color(0xFF1E293B)
                             )
                             RadioButton(
                                 selected = metodoPagoSeleccionado == id,
                                 onClick = { onMetodoPagoChange(id) },
-                                colors = RadioButtonDefaults.colors(selectedColor = TeamworkBlue)
+                                colors = RadioButtonDefaults.colors(selectedColor = GsmBlue)
                             )
                         }
                     }
@@ -270,7 +271,7 @@ fun ModalCheckoutFlow(
                 onClick = { onPagarClick(montoTotalTexto) },
                 enabled = !cargandoPagoFlow,
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 if (cargandoPagoFlow) {

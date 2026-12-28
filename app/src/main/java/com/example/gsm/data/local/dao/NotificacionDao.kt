@@ -24,4 +24,7 @@ interface NotificacionDao {
 
     @Query("UPDATE notificaciones SET leida = 1 WHERE usuarioDestinoId = :usuarioId")
     suspend fun marcarTodasComoLeidas(usuarioId: Int)
+
+    @Query("UPDATE notificaciones SET leida = 1 WHERE usuarioDestinoId = :usuarioId AND solicitudId = :solicitudId AND leida = 0")
+    suspend fun marcarLeidasPorSolicitud(usuarioId: Int, solicitudId: Int)
 }

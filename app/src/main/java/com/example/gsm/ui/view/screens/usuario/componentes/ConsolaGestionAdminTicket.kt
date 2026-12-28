@@ -1,4 +1,5 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmBlue
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -71,8 +72,8 @@ fun ConsolaGestionAdminTicket(
             }
             BadgePill(
                 texto = sol.estado.name,
-                colorFondo = TeamworkBlue.copy(alpha = 0.12f),
-                colorTexto = TeamworkBlue
+                colorFondo = GsmBlue.copy(alpha = 0.12f),
+                colorTexto = GsmBlue
             )
         }
     }
@@ -104,7 +105,7 @@ fun ConsolaGestionAdminTicket(
                     text = "Actual: ${sol.prioridad.name}",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = TeamworkBlue
+                    color = GsmBlue
                 )
             }
 
@@ -126,7 +127,7 @@ fun ConsolaGestionAdminTicket(
                             val seleccionada = prioridadElegida == prio
                             val colorTema = when (prio) {
                                 PrioridadSolicitud.BAJA -> Color(0xFF2E7D32)
-                                PrioridadSolicitud.MEDIA -> TeamworkBlue
+                                PrioridadSolicitud.MEDIA -> GsmBlue
                                 PrioridadSolicitud.ALTA -> Color(0xFFE65100)
                                 PrioridadSolicitud.URGENTE -> Color(0xFFD32F2F)
                             }
@@ -187,7 +188,7 @@ fun ConsolaGestionAdminTicket(
                 Button(
                     onClick = { onGuardarPrioridad(prioridadElegida) },
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(46.dp)
@@ -355,13 +356,13 @@ fun ConsolaGestionAdminTicket(
                                 ) {
                                     Surface(
                                         shape = CircleShape,
-                                        color = if (estaAsignado) SuccessGreenText else TeamworkBlue.copy(alpha = 0.15f),
+                                        color = if (estaAsignado) SuccessGreenText else GsmBlue.copy(alpha = 0.15f),
                                         modifier = Modifier.size(34.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Text(
                                                 text = tecnico.nombre.take(1).uppercase(),
-                                                color = if (estaAsignado) Color.White else TeamworkBlue,
+                                                color = if (estaAsignado) Color.White else GsmBlue,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 13.sp
                                             )
@@ -470,11 +471,11 @@ fun ConsolaGestionAdminTicket(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = TeamworkBlue.copy(alpha = 0.12f),
+                    color = GsmBlue.copy(alpha = 0.12f),
                     modifier = Modifier.size(42.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, tint = TeamworkBlue)
+                        Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, tint = GsmBlue)
                     }
                 }
                 Column {
@@ -493,7 +494,7 @@ fun ConsolaGestionAdminTicket(
             Button(
                 onClick = onAbrirChat,
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue)
+                colors = ButtonDefaults.buttonColors(containerColor = GsmBlue)
             ) {
                 Text("Abrir Chat", fontWeight = FontWeight.Bold)
             }

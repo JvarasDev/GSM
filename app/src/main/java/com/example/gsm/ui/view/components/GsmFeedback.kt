@@ -38,9 +38,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.gsm.ui.theme.AppleLabelPrimary
-import com.example.gsm.ui.theme.AppleLabelSecondary
-import com.example.gsm.ui.theme.AppleSeparator
+import com.example.gsm.ui.theme.GsmLabelPrimary
+import com.example.gsm.ui.theme.GsmLabelSecondary
+import com.example.gsm.ui.theme.GsmSeparator
 import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.theme.GsmBlueTint
 import com.example.gsm.ui.theme.GsmGreenBg
@@ -50,7 +50,7 @@ import com.example.gsm.ui.theme.GsmRedText
 import kotlinx.coroutines.delay
 
 /**
- * Háptica centralizada para mantener consistencia táctil estilo iOS en toda la app.
+ * Háptica centralizada para mantener consistencia táctil limpio en toda la app.
  */
 object GsmHaptics {
     fun tap(haptic: HapticFeedback) = haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -107,7 +107,7 @@ data class GsmToastMensaje(
 )
 
 /**
- * Pastilla flotante superior estilo Dynamic Island (animada en transform + opacity).
+ * Pastilla flotante superior flotante superior (animada en transform + opacity).
  */
 @Composable
 fun GsmToastHost(
@@ -155,7 +155,7 @@ fun GsmToastHost(
                 shape = CircleShape,
                 color = Color.White.copy(alpha = 0.98f),
                 shadowElevation = 6.dp,
-                border = BorderStroke(0.5.dp, AppleSeparator),
+                border = BorderStroke(0.5.dp, GsmSeparator),
                 modifier = Modifier
                     .widthIn(max = 380.dp)
                     .clickable(onClick = onDismiss)
@@ -179,7 +179,7 @@ fun GsmToastHost(
                         text = mapearMensajeClaro(actual.texto),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
-                        color = AppleLabelPrimary,
+                        color = GsmLabelPrimary,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     if (!actual.accionEtiqueta.isNullOrBlank() && actual.onAccion != null) {
@@ -206,7 +206,7 @@ fun GsmToastHost(
 }
 
 /**
- * Diálogo modal unificado estilo Apple HIG (esquinas 22dp, icono superior y acciones apiladas).
+ * Diálogo modal unificado estilo limpio GSM (esquinas 22dp, icono superior y acciones apiladas).
  */
 @Composable
 fun GsmDialog(
@@ -268,13 +268,13 @@ fun GsmDialog(
                         text = titulo,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = AppleLabelPrimary,
+                        color = GsmLabelPrimary,
                         textAlign = TextAlign.Center
                     )
                     Text(
                         text = mensaje,
                         style = MaterialTheme.typography.bodySmall,
-                        color = AppleLabelSecondary,
+                        color = GsmLabelSecondary,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -310,7 +310,7 @@ fun GsmDialog(
                         Text(
                             text = textoCancelar,
                             style = MaterialTheme.typography.labelLarge,
-                            color = AppleLabelSecondary,
+                            color = GsmLabelSecondary,
                             fontWeight = FontWeight.Medium
                         )
                     }
@@ -321,7 +321,7 @@ fun GsmDialog(
 }
 
 /**
- * Menú contextual unificado estilo Apple (14dp, filas con icono, check de selección y separadores finos).
+ * Menú contextual unificado limpio GSM (14dp, filas con icono, check de selección y separadores finos).
  */
 @Composable
 fun GsmMenu(
@@ -335,7 +335,7 @@ fun GsmMenu(
         shape = RoundedCornerShape(14.dp),
         containerColor = Color.White,
         shadowElevation = 6.dp,
-        border = BorderStroke(0.5.dp, AppleSeparator),
+        border = BorderStroke(0.5.dp, GsmSeparator),
         content = content
     )
 }
@@ -349,7 +349,7 @@ fun GsmMenuItem(
     colorIcono: Color = if (esDestructivo) GsmRedText else GsmBlue,
     onClick: () -> Unit
 ) {
-    val colorTexto = if (esDestructivo) GsmRedText else AppleLabelPrimary
+    val colorTexto = if (esDestructivo) GsmRedText else GsmLabelPrimary
     DropdownMenuItem(
         text = {
             Text(

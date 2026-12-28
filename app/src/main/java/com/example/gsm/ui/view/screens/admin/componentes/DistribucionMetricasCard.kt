@@ -20,11 +20,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.gsm.data.local.model.ConteoPorTecnicoDto
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.SeccionTitulo
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenBg
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenText
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 
 @Composable
 private fun FilaMetrica(
@@ -32,7 +32,7 @@ private fun FilaMetrica(
     valor: Int,
     maxValor: Int,
     colorPunto: Color,
-    colorBadge: Color = AppleBackground,
+    colorBadge: Color = GsmGroupedBg,
     colorTextoBadge: Color = Color(0xFF1C1C1E),
     onClick: (() -> Unit)? = null
 ) {
@@ -87,7 +87,7 @@ private fun FilaMetrica(
                 .fillMaxWidth()
                 .height(4.dp)
                 .clip(CircleShape)
-                .background(AppleBackground)
+                .background(GsmGroupedBg)
         ) {
             Box(
                 modifier = Modifier
@@ -124,22 +124,22 @@ fun DistribucionEstadosCard(
         ) {
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 FilaMetrica("Recibidas", recibidas, maxEstado, Color(0xFF64748B))
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica("En Revisión", enRevision, maxEstado, Color(0xFF0EA5E9))
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica("Asignadas", asignadas, maxEstado, Color(0xFF6366F1))
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica(
                     etiqueta = "En Proceso",
                     valor = enProceso,
                     maxValor = maxEstado,
-                    colorPunto = TeamworkBlue,
-                    colorBadge = TeamworkBlue.copy(alpha = 0.12f),
-                    colorTextoBadge = TeamworkBlue
+                    colorPunto = GsmBlue,
+                    colorBadge = GsmBlue.copy(alpha = 0.12f),
+                    colorTextoBadge = GsmBlue
                 )
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica("Pendientes de Info", pendientesInfo, maxEstado, Color(0xFFF59E0B))
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica(
                     etiqueta = "Resueltas",
                     valor = resueltas,
@@ -148,9 +148,9 @@ fun DistribucionEstadosCard(
                     colorBadge = SuccessGreenBg,
                     colorTextoBadge = SuccessGreenText
                 )
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica("Cerradas", cerradas, maxEstado, Color(0xFF10B981))
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
                 FilaMetrica("Canceladas", canceladas, maxEstado, Color(0xFFD92D20))
             }
         }
@@ -187,13 +187,13 @@ fun CargaTecnicosCard(
                             etiqueta = dto.nombreTecnico ?: "Sin asignar",
                             valor = dto.totalSolicitudes,
                             maxValor = maxCarga,
-                            colorPunto = TeamworkBlue,
-                            colorBadge = TeamworkBlue.copy(alpha = 0.12f),
-                            colorTextoBadge = TeamworkBlue,
+                            colorPunto = GsmBlue,
+                            colorBadge = GsmBlue.copy(alpha = 0.12f),
+                            colorTextoBadge = GsmBlue,
                             onClick = dto.tecnicoId?.let { id -> { onSeleccionarTecnico(id) } }
                         )
                         if (index < porTecnico.lastIndex) {
-                            HorizontalDivider(color = AppleBackground)
+                            HorizontalDivider(color = GsmGroupedBg)
                         }
                     }
                 }

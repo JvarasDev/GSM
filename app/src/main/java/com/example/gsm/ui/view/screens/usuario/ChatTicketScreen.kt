@@ -1,4 +1,5 @@
 package com.example.gsm.ui.view.screens.usuario
+import com.example.gsm.ui.theme.GsmBlue
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.SupportAgent
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,6 +44,7 @@ import com.example.gsm.ui.view.screens.usuario.componentes.*
 import com.example.gsm.ui.viewmodel.DetalleSolicitudViewModel
 import com.example.gsm.util.ArchivoAdjunto
 import com.example.gsm.util.FileUtil
+import com.example.gsm.util.GsmNotificationHelper
 import kotlinx.coroutines.launch
 import java.io.File
 import java.text.SimpleDateFormat
@@ -61,7 +64,7 @@ private fun obtenerEtiquetaFecha(fechaMs: Long, inicioHoyMs: Long, inicioAyerMs:
 }
 
 /**
- * Pantalla de Chat estilo WhatsApp / Instagram Direct.
+ * Pantalla de Chat estilo mensajería directa.
  * La barra inferior de escritura vive en BarraEntradaChat para aislar recomposiciones al teclear.
  */
 @Composable
@@ -70,14 +73,26 @@ fun ChatTicketScreen(
     usuario: Usuario,
     detalleVm: DetalleSolicitudViewModel,
     alVolver: () -> Unit,
-    alIrADetalle: (() -> Unit)? = null
+    alIrADetalle: (() -> Unit)? = null,
+    onMarcarLeidas: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
+    // Suprime popups push mientras el usuario ya está leyendo este chat
+    DisposableEffect(solicitudId) {
+        GsmNotificationHelper.ticketChatActivoId = solicitudId
+        onDispose {
+            if (GsmNotificationHelper.ticketChatActivoId == solicitudId) {
+                GsmNotificationHelper.ticketChatActivoId = 0
+            }
+        }
+    }
+
     LaunchedEffect(solicitudId, usuario.rol) {
         detalleVm.cargarDetalle(solicitudId, usuario.rol)
+        onMarcarLeidas()
     }
 
     val sol = detalleVm.solicitud
@@ -212,14 +227,14 @@ fun ChatTicketScreen(
                 Box {
                     Surface(
                         shape = CircleShape,
-                        color = TeamworkBlue.copy(alpha = 0.12f),
+                        color = GsmBlue.copy(alpha = 0.12f),
                         modifier = Modifier.size(42.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Filled.SupportAgent,
                                 contentDescription = null,
-                                tint = TeamworkBlue,
+                                tint = GsmBlue,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -266,13 +281,13 @@ fun ChatTicketScreen(
 
                 if (sol != null) {
                     Surface(
-                        color = TeamworkBlue.copy(alpha = 0.10f),
+                        color = GsmBlue.copy(alpha = 0.10f),
                         shape = CircleShape
                     ) {
                         Text(
                             text = formatearEstado(sol.estado),
                             style = MaterialTheme.typography.labelSmall,
-                            color = TeamworkBlue,
+                            color = GsmBlue,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -284,7 +299,7 @@ fun ChatTicketScreen(
                         Icon(
                             imageVector = Icons.Filled.Info,
                             contentDescription = "Ver detalle del ticket",
-                            tint = TeamworkBlue,
+                            tint = GsmBlue,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -338,33 +353,75 @@ fun ChatTicketScreen(
                 cal.add(Calendar.DAY_OF_YEAR, -1)
                 Pair(hoy, cal.timeInMillis)
             }
-            LazyColumn(
-                state = listState,
+            val mostrarBotonBajar by remember {
+                derivedStateOf {
+                    val total = listState.layoutInfo.totalItemsCount
+                    val ultimoVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+                    total > 0 && ultimoVisible < total - 2
+                }
+            }
+            Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                    .fillMaxWidth()
             ) {
-                itemsIndexed(
-                    items = detalleVm.historial,
-                    key = { _, evento -> evento.id }
-                ) { index, evento ->
-                    val etiquetaActual = obtenerEtiquetaFecha(evento.fechaCambio, inicioHoyMs, inicioAyerMs)
-                    val etiquetaAnterior = if (index > 0) {
-                        obtenerEtiquetaFecha(detalleVm.historial[index - 1].fechaCambio, inicioHoyMs, inicioAyerMs)
-                    } else null
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    itemsIndexed(
+                        items = detalleVm.historial,
+                        key = { _, evento -> evento.id }
+                    ) { index, evento ->
+                        val etiquetaActual = obtenerEtiquetaFecha(evento.fechaCambio, inicioHoyMs, inicioAyerMs)
+                        val etiquetaAnterior = if (index > 0) {
+                            obtenerEtiquetaFecha(detalleVm.historial[index - 1].fechaCambio, inicioHoyMs, inicioAyerMs)
+                        } else null
 
-                    if (etiquetaActual != etiquetaAnterior) {
-                        ChipFechaConversacion(fechaTexto = etiquetaActual)
+                        if (etiquetaActual != etiquetaAnterior) {
+                            ChipFechaConversacion(fechaTexto = etiquetaActual)
+                        }
+
+                        BurbujaChatWhatsApp(
+                            evento = evento,
+                            usuarioActualId = usuario.id,
+                            usuarioActualRol = usuario.rol,
+                            alVerEvidencia = { evidenciaParaVer = it }
+                        )
                     }
+                }
 
-                    BurbujaChatWhatsApp(
-                        evento = evento,
-                        usuarioActualId = usuario.id,
-                        usuarioActualRol = usuario.rol,
-                        alVerEvidencia = { evidenciaParaVer = it }
-                    )
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = mostrarBotonBajar,
+                    enter = androidx.compose.animation.fadeIn(),
+                    exit = androidx.compose.animation.fadeOut(),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(14.dp)
+                ) {
+                    Surface(
+                        onClick = {
+                            coroutineScope.launch {
+                                val last = (detalleVm.historial.size - 1).coerceAtLeast(0)
+                                listState.animateScrollToItem(last)
+                            }
+                        },
+                        shape = CircleShape,
+                        color = Color.White,
+                        shadowElevation = 4.dp,
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+
+                            Icon(
+                                imageVector = Icons.Rounded.KeyboardArrowDown,
+                                contentDescription = "Ir al último mensaje",
+                                tint = GsmBlue
+                            )
+                        }
+                    }
                 }
             }
         }

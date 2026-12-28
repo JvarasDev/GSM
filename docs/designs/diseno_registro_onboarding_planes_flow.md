@@ -16,7 +16,7 @@ flowchart TD
     A["LoginScreen (Rediseñada)"] -->|"Click 'Crear Cuenta'"| B["Formulario de Registro (6 Campos)"]
     B -->|"Validación Exitosa & Guardado"| C["Alta de Cuenta en Room & Firestore (Rol: CLIENTE)"]
     C -->|"Auto-Login Inmediato"| D["Onboarding: PlanesSoporteScreen"]
-    D -->|"Selección de Plan (PLUS, PRO o MAX)"| E["Pasarela Flow / Webpay Sandbox"]
+    D -->|"Selección de Plan (PLUS, PRO o MAX)"| E["Pasarela Flow Sandbox"]
     E -->|"Pago Aprobado (status = 2)"| F["Activación de Suscripción en BD"]
     F -->|"Asignación de Tickets Semanales"| G["Redirección a BandejaScreen (Suscripción Activa)"]
 ```

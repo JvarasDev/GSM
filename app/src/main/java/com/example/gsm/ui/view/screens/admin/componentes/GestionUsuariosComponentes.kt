@@ -40,7 +40,7 @@ import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.data.repository.UsuarioRepository
 import com.example.gsm.ui.view.components.shakeOnError
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.BadgePill
 import com.example.gsm.ui.view.screens.usuario.componentes.InactiveBadgeBg
 import com.example.gsm.ui.view.screens.usuario.componentes.InactiveBadgeText
@@ -50,7 +50,7 @@ import com.example.gsm.ui.view.screens.usuario.componentes.PurpleBadgeBg
 import com.example.gsm.ui.view.screens.usuario.componentes.PurpleBadgeText
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenBg
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenText
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -188,7 +188,7 @@ fun SheetCrearUsuario(
                 Button(
                     onClick = { onRegistrar(nombre, correo, password, rolSeleccionado, empresa, telefono) },
                     enabled = !creandoUsuario,
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.weight(1.4f).height(48.dp)
                 ) {
@@ -237,7 +237,7 @@ fun FilaUsuarioItem(
     onEliminar: () -> Unit
 ) {
     val (fondoRol, textoRol) = when (usuario.rol) {
-        RolUsuario.CLIENTE -> Pair(Color(0xFFE3F2FD), TeamworkBlue)
+        RolUsuario.CLIENTE -> Pair(Color(0xFFE3F2FD), GsmBlue)
         RolUsuario.TECNICO -> Pair(OrangeBadgeBg, OrangeBadgeText)
         RolUsuario.ADMINISTRADOR -> Pair(PurpleBadgeBg, PurpleBadgeText)
         RolUsuario.SUPERVISOR -> Pair(Color(0xFFCCFBF1), Color(0xFF0F766E))

@@ -4,7 +4,7 @@
 
 ### Enterprise Mobile Service & Request Management Platform
 
-*Native Android platform built with **Kotlin**, **Jetpack Compose**, and **Offline-First MVVM** — featuring SQLCipher encrypted persistence, real-time Cloud Firestore sync, field-level AES-256-GCM encryption, Apple Wallet-grade QR passes, Appwrite Storage, Cloud Functions v2, and HMAC-SHA256 payment orchestration.*
+*Native Android platform built with **Kotlin**, **Jetpack Compose**, and **Offline-First MVVM** — featuring SQLCipher encrypted persistence, real-time Cloud Firestore sync, field-level AES-256-GCM encryption, digital wallet-grade QR passes, Appwrite Storage, Cloud Functions v2, and HMAC-SHA256 payment orchestration.*
 
 [![CI](https://github.com/JvarasDev/GSM/actions/workflows/android-ci.yml/badge.svg)](https://github.com/JvarasDev/GSM/actions/workflows/android-ci.yml)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
@@ -36,7 +36,7 @@
 
 ```mermaid
 flowchart LR
-    UI["Jetpack Compose UI\n(Apple HIG Design System)"] --> VM["ViewModels\n(State & Lifecycle)"]
+    UI["Jetpack Compose UI\n(GSM Design System)"] --> VM["ViewModels\n(State & Lifecycle)"]
     VM --> POL["PoliticaRol\n(4-Role OOP RBAC)"]
     VM --> REPO["GsmRepository\n(Domain & Validation)"]
     REPO --> LOCAL["Room v5 + SQLCipher\n(Source of Truth)"]
@@ -65,7 +65,7 @@ flowchart LR
 12. [Ejecución, Compilación Rápida (`--offline`) y Variables](#-12-ejecución-compilación-rápida---offline-y-variables)
 13. [Guía Senior para Desarrolladores (Agregar un Campo de Extremo a Extremo)](#-13-guía-senior-para-desarrolladores-agregar-un-campo-de-extremo-a-extremo)
 14. [Modelo Entidad-Relación y Migraciones Room (`version = 5`)](#-14-modelo-entidad-relación-y-migraciones-room-version--5)
-15. [Integración WhatsApp, QR ZXing y `FileProvider`](#-15-integración-whatsapp-qr-zxing-y-fileprovider)
+15. [Integración de Mensajería, QR ZXing y `FileProvider`](#-15-integración-de-mensajería-qr-zxing-y-fileprovider)
 16. [API REST (Retrofit + HMAC-SHA256) y Servicios Cloud (Firestore, Appwrite, FCM v2)](#-16-api-rest-retrofit--hmac-sha256-y-servicios-cloud-firestore-appwrite-fcm-v2)
 17. [Estrategia de Pruebas Automatizadas (24 Unit + 2 Compose UI)](#-17-estrategia-de-pruebas-automatizadas-24-unit--2-compose-ui)
 18. [APK Firmado y Configuración Release](#-18-apk-firmado-y-configuración-release)
@@ -77,7 +77,7 @@ flowchart LR
 ## 📖 1. Resumen Ejecutivo, Problema y Arquitectura Global
 
 ### 😩 El problema operativo
-Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, correo y soporte técnico) recibe solicitudes de clientes a través de conversaciones informales de **WhatsApp**, provocando pérdida de requerimientos, ausencia de códigos de seguimiento, falta de responsables asignados, incumplimiento de plazos SLA y carencia de trazabilidad de cierre.
+Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, correo y soporte técnico) recibe solicitudes de clientes a través de conversaciones informales de mensajería instantánea, provocando pérdida de requerimientos, ausencia de códigos de seguimiento, falta de responsables asignados, incumplimiento de plazos SLA y carencia de trazabilidad de cierre.
 
 ### 💡 La solución de ingeniería: GSM
 **GSM (Gestión de Solicitudes de Servicios Digitales)** resuelve el problema mediante una arquitectura **MVVM + Repository Pattern + Facade (`GsmRepository`)** con soporte **Offline-First** y sincronización en tiempo real:
@@ -88,7 +88,7 @@ Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, cor
 - **Seguridad en Reposo y Tránsito:** passphrase aleatoria `SecureRandom` de 256 bits para SQLCipher (`SecurityKeyManager`) + cifrado por campo **AES-256-GCM** (`ENC:v1:`) en Firestore (`GsmCryptoManager`).
 - **Pasarela de Pagos REST Real:** consumo de **Flow Chile** vía **Retrofit 2 + OkHttp + Gson** con firma criptográfica **HMAC-SHA256** (`FlowSigner`), apertura en `CustomTabsIntent` y fallback seguro a simulador en Vercel.
 
-> 🎓 **Contexto académico:** Proyecto semestral de **DSY1105 - Desarrollo de Aplicaciones Móviles**, Escuela de Informática y Telecomunicaciones, CITT Puente Alto, Duoc UC. Demo web complementaria en producción: **[gsm-web-delta.vercel.app](https://gsm-web-delta.vercel.app/)**.
+> 🎓 **Contexto:** Proyecto de desarrollo móvil con arquitectura offline-first. Demo web complementaria en producción: **[gsm-web-delta.vercel.app](https://gsm-web-delta.vercel.app/)**.
 
 ---
 
@@ -103,7 +103,7 @@ Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, cor
 | **API REST Externa** | Retrofit 2 + Gson + OkHttp (`HttpLoggingInterceptor`) | Pasarela Flow Chile (`POST payment/create`, `GET payment/getStatus`) firmada con `FlowSigner`. |
 | **Nube Tiempo Real** | Firebase BoM: Cloud Firestore + Cloud Functions v2 + FCM | Listeners `callbackFlow`, respaldo multi-dispositivo y push nativo multiestado. |
 | **Storage Cloud & Local** | Appwrite SDK + Scoped Storage (`FileUtil.kt`) | Copia permanente en `filesDir/evidencias/`, compresión JPEG (`1600px`, 82%) y cola diferida. |
-| **Hardware Nativo** | CameraX `1.4.1` + ML Kit `17.3.0` + ZXing `3.5.3` + `FileProvider` | Escáner QR a 30 FPS, generación PNG `512x512` y compartir seguro por WhatsApp. |
+| **Hardware Nativo** | CameraX `1.4.1` + ML Kit `17.3.0` + ZXing `3.5.3` + `FileProvider` | Escáner QR a 30 FPS, generación PNG `512x512` y compartir seguro por apps de mensajería. |
 | **Testing** | JUnit 4 + Coroutines Test + Compose UI Test | **24 pruebas unitarias** en memoria con Fakes + **2 pruebas instrumentadas UI**. |
 
 ---
@@ -123,8 +123,8 @@ Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, cor
 | Pestaña | Pantallas asociadas | Alcance funcional |
 | :--- | :--- | :--- |
 | **1. Bandeja** | `BandejaScreen`, `CrearSolicitudScreen`, `DetalleSolicitudScreen` | Bandeja activa reactiva, filtros avanzados por rol, creación de ticket, detalle y edición inline. |
-| **2. Mensajes** | `BandejaMensajesScreen`, `ChatTicketScreen` | Centro de mensajería en tiempo real estilo WhatsApp con soporte de notas internas. |
-| **3. Pases QR** | `WalletTicketsScreen`, `PlanesSoporteScreen`, `QrScannerModal` | Billetera QR Apple Wallet, escáner CameraX/ML Kit y contratación de planes Flow. |
+| **2. Mensajes** | `BandejaMensajesScreen`, `ChatTicketScreen` | Centro de mensajería en tiempo real con soporte de notas internas. |
+| **3. Pases QR** | `WalletTicketsScreen`, `PlanesSoporteScreen`, `QrScannerModal` | Billetera QR digital, escáner CameraX/ML Kit y contratación de planes Flow. |
 | **4. Perfil** | `PerfilScreen`, `MiEmpresaScreen`, `ArchivoTicketsScreen`, `AdminDashboardScreen`, `GestionUsuariosScreen` | Perfil/clave, equipo empresa, archivo histórico remoto, KPIs SLA y administración de cuentas. |
 
 ---
@@ -258,7 +258,7 @@ stateDiagram-v2
 ## 🚀 8. Módulos Nativos, Scoped Storage y UX
 
 - **Escáner QR Nativo (`QrScannerModal.kt`):** CameraX (`camera2`, `lifecycle`, `view`) + Google ML Kit Barcode Scanning en hilo dedicado (`Executors.newSingleThreadExecutor()`), permiso dinámico de cámara, diálogo animado con sacudida (`QrNoEncontradoDialog.kt`) ante QR inválido y botones rápidos (`1001`, `1002`, `No Existe`) para pruebas en emulador sin cámara.
-- **Billetera QR (`WalletTicketsScreen.kt`, `TarjetaWalletTicket.kt`):** tarjetas troqueladas estilo Apple Wallet dibujadas con `Canvas` (`PathEffect.dashPathEffect`) y generación offline de bitmap QR `512x512` con ZXing.
+- **Billetera QR (`WalletTicketsScreen.kt`, `TarjetaWalletTicket.kt`):** tarjetas troqueladas digitales dibujadas con `Canvas` (`PathEffect.dashPathEffect`) y generación offline de bitmap QR `512x512` con ZXing.
 - **Persistencia Permanente de Archivos y Caché (`FileUtil.kt`):** copia inmediatamente `content://` del selector del sistema a almacenamiento privado interno (`context.filesDir/evidencias/evi_<ts>_<nombre>`), comprime imágenes (`image/*`) a máximo `1600px` en **JPEG 82%** y mantiene un `LruCache<String, Bitmap>` de **16 MB** en RAM (`Dispatchers.IO`) para scroll fluido en chat e historial.
 - **Visor In-App (`VisorEvidenciaModal.kt`):** previsualiza imágenes, abre logs/texto con fuente monoespaciada y delega documentos (`PDF`, Office) mediante `FileProvider`.
 - **Chat y Notas Internas (`ChatTicketScreen.kt`, `ChatConversacionTicket.kt`):** burbujas conversacionales en tiempo real vía Firestore (`solicitudes/{codigo}/historial`), con interruptor de nota interna en ámbar (`#FFF8E1`) oculta para clientes.
@@ -459,10 +459,10 @@ erDiagram
 
 ---
 
-## 📲 15. Integración WhatsApp, QR ZXing y `FileProvider`
+## 📲 15. Integración de Mensajería, QR ZXing y `FileProvider`
 
 - **Compartir Pase QR (`QrCodeUtil.compartirQrConTexto`):** genera un PNG de `512x512` en `cacheDir/images/qr_<codigo>.png`, resuelve su URI segura con `FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", archivo)` y lanza `Intent.ACTION_SEND` (`image/png`) con `FLAG_GRANT_READ_URI_PERMISSION`, incluyendo fallback automático a `text/plain` si fallara el acceso a caché.
-- **Compartir Resumen desde Ficha (`TarjetaInfoTicket.kt`):** arma un resumen estructurado con `#codigoSeguimiento`, `titulo`, `referencia` (si existe), `estado`, `prioridad` y `resolucion`/`descripcion` listo para WhatsApp o correo.
+- **Compartir Resumen desde Ficha (`TarjetaInfoTicket.kt`):** arma un resumen estructurado con `#codigoSeguimiento`, `titulo`, `referencia` (si existe), `estado`, `prioridad` y `resolucion`/`descripcion` listo para mensajería o correo.
 
 ---
 
@@ -553,9 +553,7 @@ Porque GSM es **Offline-First**: SQLite cifrado con SQLCipher (clave de 256 bits
 
 ---
 
-## 👨‍💻 20. Gestión Ágil (Trello) y Autor
-
-- **Tablero Trello del Proyecto:** [GSM — Gestión de Solicitudes Móviles](https://trello.com/b/Jncpikwr/gsm)
+## 👨‍💻 20. Autor
 
 <div align="center">
 
@@ -563,9 +561,7 @@ Porque GSM es **Offline-First**: SQLite cifrado con SQLCipher (clave de 256 bits
 | :---: | :--- | :--- |
 | 👨‍💻 | **Juan Varas (JvarasDev)** | Desarrollador Android |
 
-**Asignatura:** DSY1105 - Desarrollo de Aplicaciones Móviles  
-**Institución:** Duoc UC · Sede Puente Alto · CITT  
-**Semestre:** 2026-2  
+**Año:** 2026
 
 ---
 

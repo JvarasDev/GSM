@@ -57,4 +57,7 @@ class NotificacionRepository(
 
     suspend fun marcarTodasComoLeidas(usuarioId: Int) =
         notificacionDao.marcarTodasComoLeidas(usuarioId)
+
+    suspend fun marcarLeidasPorSolicitud(usuarioId: Int, solicitudId: Int) =
+        notificacionDao.marcarLeidasPorSolicitud(usuarioId, solicitudId)
 }

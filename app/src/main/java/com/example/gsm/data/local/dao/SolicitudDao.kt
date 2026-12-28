@@ -27,7 +27,7 @@ interface SolicitudDao {
     @Query("SELECT * FROM solicitudes WHERE id = :id")
     fun observarSolicitudPorId(id: Int): Flow<SolicitudEntity?>
 
-    // Seguimiento vía WhatsApp (PDF Pág. 13)
+    // Seguimiento por mensajería (PDF Pág. 13)
     @Query("SELECT * FROM solicitudes WHERE UPPER(TRIM(codigoSeguimiento)) = UPPER(TRIM(:codigo)) LIMIT 1")
     suspend fun obtenerPorCodigoSeguimiento(codigo: String): SolicitudEntity?
 

@@ -21,7 +21,7 @@ data class UsuarioEntity(
 
     val telefono: String? = null,
     // --- CAMPOS NUEVOS EXIGIDOS POR PDF PÁG. 8 ---
-    val medioContacto: String? = "WhatsApp", // Canal de comunicación preferente de prueba
+    val medioContacto: String? = "Mensajería", // Canal de comunicación preferente de prueba
     val serviciosAsociados: String? = null, // Ej: "Hosting, Mantenimiento Web, Soporte Técnico"
     // ----------------------------------------------
     val plan: String = "PRO", // PLUS, PRO, MAX o SIN_PLAN

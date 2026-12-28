@@ -41,8 +41,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.gsm.ui.theme.AppleLabelPrimary
-import com.example.gsm.ui.theme.AppleLabelSecondary
+import com.example.gsm.ui.theme.GsmLabelPrimary
+import com.example.gsm.ui.theme.GsmLabelSecondary
 import com.example.gsm.ui.theme.GsmGreenBg
 import com.example.gsm.ui.theme.GsmGreenText
 import kotlinx.coroutines.launch
@@ -71,7 +71,7 @@ fun Modifier.shakeOnError(trigger: Int): Modifier = composed {
 }
 
 /**
- * Confirmación de éxito sobria estilo Apple: velo translúcido blanco, halo esmeralda sutil,
+ * Confirmación de éxito sobria limpio GSM: velo translúcido blanco, halo esmeralda sutil,
  * check dibujado trazo a trazo con resorte y partículas radiales discretas.
  */
 @Composable
@@ -113,7 +113,7 @@ fun PantallaExitoCompleta(
             verticalArrangement = Arrangement.Center
         ) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(164.dp)) {
-                // Halo y partículas discretas estilo iOS
+                // Halo y partículas discretas limpio
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val centro = Offset(size.width / 2f, size.height / 2f)
                     val p = progresoParticulas.value
@@ -179,7 +179,7 @@ fun PantallaExitoCompleta(
                 text = titulo,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                color = AppleLabelPrimary,
+                color = GsmLabelPrimary,
                 textAlign = TextAlign.Center
             )
 
@@ -188,7 +188,7 @@ fun PantallaExitoCompleta(
                 Text(
                     text = subtitulo,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = AppleLabelSecondary,
+                    color = GsmLabelSecondary,
                     textAlign = TextAlign.Center
                 )
             }

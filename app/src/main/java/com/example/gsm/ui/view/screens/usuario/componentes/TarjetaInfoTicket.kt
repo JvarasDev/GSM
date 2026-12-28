@@ -1,4 +1,6 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmBlue
 
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
@@ -75,7 +77,7 @@ fun TarjetaInfoTicket(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Compartir resumen del ticket por WhatsApp, correo o cualquier app instalada
+            // Compartir resumen del ticket por mensajería, correo o cualquier app instalada
             FilledTonalIconButton(
                 onClick = {
                     val resumen = buildString {
@@ -115,8 +117,8 @@ fun TarjetaInfoTicket(
                     },
                     shape = CircleShape,
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = TeamworkBlue.copy(alpha = 0.10f),
-                        contentColor = TeamworkBlue
+                        containerColor = GsmBlue.copy(alpha = 0.10f),
+                        contentColor = GsmBlue
                     ),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
                 ) {
@@ -150,13 +152,13 @@ fun TarjetaInfoTicket(
                     EstadoSolicitud.CERRADA, EstadoSolicitud.RESUELTA -> Pair(SuccessGreenBg, SuccessGreenText)
                     EstadoSolicitud.CANCELADA -> Pair(AlertRedBg, AlertRedText)
                     EstadoSolicitud.PENDIENTE_INFORMACION -> Pair(InternalNoteBg, InternalNoteText)
-                    else -> Pair(TeamworkBlue.copy(alpha = 0.12f), TeamworkBlue)
+                    else -> Pair(GsmBlue.copy(alpha = 0.12f), GsmBlue)
                 }
 
                 val (fondoPrio, textoPrio) = when (sol.prioridad) {
                     PrioridadSolicitud.URGENTE -> Pair(Color(0xFFFFEBEE), Color(0xFFD32F2F))
                     PrioridadSolicitud.ALTA -> Pair(Color(0xFFFFF3E0), Color(0xFFE65100))
-                    PrioridadSolicitud.MEDIA -> Pair(Color(0xFFEBF3FF), TeamworkBlue)
+                    PrioridadSolicitud.MEDIA -> Pair(Color(0xFFEBF3FF), GsmBlue)
                     PrioridadSolicitud.BAJA -> Pair(Color(0xFFE8F5E9), Color(0xFF2E7D32))
                 }
 
@@ -174,7 +176,7 @@ fun TarjetaInfoTicket(
 
                 BadgePill(
                     texto = sol.categoria.descripcion,
-                    colorFondo = AppleBackground,
+                    colorFondo = GsmGroupedBg,
                     colorTexto = Color(0xFF1C1C1E)
                 )
             }
@@ -305,7 +307,7 @@ fun TarjetaInfoTicket(
                                 }
                             },
                             shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                            colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp)
@@ -343,9 +345,9 @@ fun TarjetaInfoTicket(
                     }
                 }
 
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
 
-                // Contenedor de la descripción estilo Apple Notes / Card
+                // Contenedor de la descripción limpio GSM Notes / Card
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = "DESCRIPCIÓN DEL CASO",
@@ -372,7 +374,7 @@ fun TarjetaInfoTicket(
 
                 // Metadatos adicionales (Servicio y Activo)
                 if (!sol.servicioRelacionado.isNullOrBlank() || !sol.activoRelacionado.isNullOrBlank()) {
-                    HorizontalDivider(color = AppleBackground)
+                    HorizontalDivider(color = GsmGroupedBg)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -380,7 +382,7 @@ fun TarjetaInfoTicket(
                         if (!sol.servicioRelacionado.isNullOrBlank()) {
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = AppleBackground,
+                                color = GsmGroupedBg,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Row(
@@ -388,7 +390,7 @@ fun TarjetaInfoTicket(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Icon(Icons.Filled.Build, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Filled.Build, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp))
                                     Column {
                                         Text("Servicio", style = MaterialTheme.typography.labelSmall, color = Color(0xFF8E8E93))
                                         Text(sol.servicioRelacionado, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
@@ -399,7 +401,7 @@ fun TarjetaInfoTicket(
                         if (!sol.activoRelacionado.isNullOrBlank()) {
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = AppleBackground,
+                                color = GsmGroupedBg,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Row(
@@ -407,7 +409,7 @@ fun TarjetaInfoTicket(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Icon(Icons.Filled.Language, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Filled.Language, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp))
                                     Column {
                                         Text("Activo Web", style = MaterialTheme.typography.labelSmall, color = Color(0xFF8E8E93))
                                         Text(sol.activoRelacionado, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
@@ -421,7 +423,7 @@ fun TarjetaInfoTicket(
                 if (!sol.referencia.isNullOrBlank()) {
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = AppleBackground,
+                        color = GsmGroupedBg,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -429,7 +431,7 @@ fun TarjetaInfoTicket(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(Icons.Filled.Add, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Filled.Add, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp))
                             Column {
                                 Text("Referencia", style = MaterialTheme.typography.labelSmall, color = Color(0xFF8E8E93))
                                 Text(sol.referencia, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)

@@ -31,14 +31,14 @@ private val LightColorScheme = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = GsmBlueTint,
     onPrimaryContainer = GsmBlue,
-    background = AppleGroupedBg,
-    onBackground = AppleLabelPrimary,
-    surface = AppleSurface,
-    onSurface = AppleLabelPrimary,
-    surfaceVariant = AppleFill,
-    onSurfaceVariant = AppleLabelSecondary,
-    outline = AppleSeparator,
-    outlineVariant = AppleSeparator,
+    background = GsmGroupedBg,
+    onBackground = GsmLabelPrimary,
+    surface = GsmSurface,
+    onSurface = GsmLabelPrimary,
+    surfaceVariant = GsmFill,
+    onSurfaceVariant = GsmLabelSecondary,
+    outline = GsmSeparator,
+    outlineVariant = GsmSeparator,
     error = GsmRedText
 )
 

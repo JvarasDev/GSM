@@ -1,4 +1,6 @@
 package com.example.gsm.ui.view.screens.usuario
+import com.example.gsm.ui.theme.GsmBlue
+import com.example.gsm.ui.theme.GsmGroupedBg
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -165,7 +167,7 @@ fun DetalleSolicitudScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 16.dp, vertical = 14.dp)
             .verticalScroll(rememberScrollState())
     ) {
@@ -186,13 +188,13 @@ fun DetalleSolicitudScreen(
             Spacer(modifier = Modifier.height(10.dp))
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = TeamworkBlue.copy(alpha = 0.12f),
+                color = GsmBlue.copy(alpha = 0.12f),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
                     text = "ℹ️ ${detalleVm.mensaje}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = TeamworkBlue,
+                    color = GsmBlue,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(14.dp)
                 )
@@ -202,7 +204,7 @@ fun DetalleSolicitudScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         // -------------------------------------------------------------
-        // MENÚ DE NAVEGACIÓN INTERNO DEL TICKET (Control Segmentado estilo iOS)
+        // MENÚ DE NAVEGACIÓN INTERNO DEL TICKET (Control Segmentado limpio)
         // -------------------------------------------------------------
         val tabs = if (usuario.rol == RolUsuario.ADMINISTRADOR) {
             listOf(
@@ -249,7 +251,7 @@ fun DetalleSolicitudScreen(
                             Icon(
                                 imageVector = icono,
                                 contentDescription = null,
-                                tint = if (seleccionado) TeamworkBlue else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (seleccionado) GsmBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(5.dp))
@@ -257,7 +259,7 @@ fun DetalleSolicitudScreen(
                                 text = titulo,
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (seleccionado) FontWeight.SemiBold else FontWeight.Medium,
-                                color = if (seleccionado) TeamworkBlue else MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (seleccionado) GsmBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = if (tabs.size > 2) 12.sp else 13.sp,
                                 maxLines = 1
                             )
@@ -295,7 +297,7 @@ fun DetalleSolicitudScreen(
             Surface(
                 onClick = alIrAChat,
                 shape = RoundedCornerShape(16.dp),
-                color = TeamworkBlue,
+                color = GsmBlue,
                 shadowElevation = 2.dp,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -569,7 +571,7 @@ fun DetalleSolicitudScreen(
                     .fillMaxWidth()
                     .height(48.dp)
             ) {
-                Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, tint = TeamworkBlue)
+                Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, tint = GsmBlue)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "Abrir Chat del Ticket (${detalleVm.historial.size})",
@@ -613,7 +615,7 @@ fun DetalleSolicitudScreen(
             descripcion = "Indica el motivo por el cual solicitas anular este ticket (ej. equivocación en el título, ticket duplicado, etc.):",
             placeholder = "Motivo de la solicitud de anulación...",
             textoConfirmar = "Enviar al Administrador",
-            colorConfirmar = TeamworkBlue,
+            colorConfirmar = GsmBlue,
             onConfirmar = { texto ->
                 val motivo = texto.trim().ifBlank { "Solicitud de anulación por equivocación" }
                 detalleVm.solicitarCancelacion(sol.id, usuario, motivo)

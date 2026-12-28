@@ -23,16 +23,16 @@ import com.example.gsm.ui.view.components.QrScannerModal
 import com.example.gsm.ui.view.components.QrNoEncontradoDialog
 import com.example.gsm.ui.view.components.SkeletonTarjetaTicket
 import com.example.gsm.ui.view.components.TarjetaSolicitudItem
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.BarraFiltrosBandeja
 import com.example.gsm.ui.view.screens.usuario.componentes.EstadoVacioCard
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.SolicitudViewModel
 
 /**
  * Pantalla Principal de la Bandeja de Tickets GSM (Patrón KISS).
  * Rediseñada con filtros mediante menús desplegables (DropdownMenu),
- * barra de búsqueda moderna y diseño visual limpio estilo Apple HIG.
+ * barra de búsqueda moderna y diseño visual limpio estilo limpio GSM.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +66,7 @@ fun BandejaScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         // 1. HEADER LIMPIO (Título + Badge de Rol + Botón directo a Nuevo Ticket)
@@ -92,7 +92,7 @@ fun BandejaScreen(
                 )
             }
 
-            // Botones de acción en la cabecera (estilo Apple: círculo surface con área táctil limpia)
+            // Botones de acción en la cabecera (limpio GSM: círculo surface con área táctil limpia)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -109,7 +109,7 @@ fun BandejaScreen(
                             Icon(
                                 imageVector = Icons.Filled.BarChart,
                                 contentDescription = "Panel de Métricas",
-                                tint = TeamworkBlue,
+                                tint = GsmBlue,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -194,12 +194,12 @@ fun BandejaScreen(
             )
             Surface(
                 shape = CircleShape,
-                color = if (solicitudesVisibles.isNotEmpty()) TeamworkBlue.copy(alpha = 0.12f) else Color(0xFFE5E5EA)
+                color = if (solicitudesVisibles.isNotEmpty()) GsmBlue.copy(alpha = 0.12f) else Color(0xFFE5E5EA)
             ) {
                 Text(
                     text = if (hayFiltroActivo) "${solicitudesVisibles.size} resultados" else "${solicitudesVisibles.size} activos",
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (solicitudesVisibles.isNotEmpty()) TeamworkBlue else Color(0xFF636366),
+                    color = if (solicitudesVisibles.isNotEmpty()) GsmBlue else Color(0xFF636366),
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                 )
@@ -253,7 +253,7 @@ fun BandejaScreen(
                     Button(
                         onClick = alIrACrear,
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))

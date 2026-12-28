@@ -27,10 +27,10 @@ import androidx.compose.ui.unit.dp
 import com.example.gsm.data.model.EstadoSolicitud
 import com.example.gsm.data.model.PrioridadSolicitud
 import com.example.gsm.data.model.Solicitud
-import com.example.gsm.ui.theme.AppleGroupedBg
-import com.example.gsm.ui.theme.AppleLabelPrimary
-import com.example.gsm.ui.theme.AppleLabelSecondary
-import com.example.gsm.ui.theme.AppleLabelTertiary
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmLabelPrimary
+import com.example.gsm.ui.theme.GsmLabelSecondary
+import com.example.gsm.ui.theme.GsmLabelTertiary
 import com.example.gsm.ui.theme.GsmAmberBg
 import com.example.gsm.ui.theme.GsmAmberText
 import com.example.gsm.ui.theme.GsmOrangeText
@@ -38,14 +38,14 @@ import com.example.gsm.ui.view.screens.usuario.componentes.AlertRedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.AlertRedText
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenBg
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenText
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.view.screens.usuario.componentes.formatearEstado
 import com.example.gsm.ui.view.screens.usuario.componentes.formatearPrioridad
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val NeutralPillBg = AppleGroupedBg
+private val NeutralPillBg = GsmGroupedBg
 private val WarningAmberBg = GsmAmberBg
 private val WarningAmberText = GsmAmberText
 
@@ -83,7 +83,7 @@ fun TarjetaSolicitudItem(
         EstadoSolicitud.RESUELTA, EstadoSolicitud.CERRADA -> Pair(SuccessGreenBg, SuccessGreenText)
         EstadoSolicitud.CANCELADA -> Pair(AlertRedBg, AlertRedText)
         EstadoSolicitud.PENDIENTE_INFORMACION -> Pair(WarningAmberBg, WarningAmberText)
-        else -> Pair(TeamworkBlue.copy(alpha = 0.10f), TeamworkBlue)
+        else -> Pair(GsmBlue.copy(alpha = 0.10f), GsmBlue)
     }
 
     val colorAcentoLateral = when {
@@ -139,7 +139,7 @@ fun TarjetaSolicitudItem(
                         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
-                        color = AppleLabelPrimary,
+                        color = GsmLabelPrimary,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
@@ -190,7 +190,7 @@ fun TarjetaSolicitudItem(
                 text = solicitud.titulo,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = AppleLabelPrimary,
+                color = GsmLabelPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -199,14 +199,14 @@ fun TarjetaSolicitudItem(
                 Text(
                     text = "Ref: ${solicitud.referencia}",
                     style = MaterialTheme.typography.labelMedium,
-                    color = TeamworkBlue,
+                    color = GsmBlue,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
 
-            // 3. PIE DE TARJETA: Categoría + Prioridad + Chevron iOS (›)
+            // 3. PIE DE TARJETA: Categoría + Prioridad + chevron de navegación (›)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -216,7 +216,7 @@ fun TarjetaSolicitudItem(
                 Text(
                     text = "${solicitud.categoria.descripcion} · $textoAsignacion",
                     style = MaterialTheme.typography.bodySmall,
-                    color = AppleLabelSecondary,
+                    color = GsmLabelSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -230,7 +230,7 @@ fun TarjetaSolicitudItem(
                         Text(
                             text = formatearPrioridad(solicitud.prioridad),
                             style = MaterialTheme.typography.labelSmall,
-                            color = AppleLabelSecondary,
+                            color = GsmLabelSecondary,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                         )
@@ -239,7 +239,7 @@ fun TarjetaSolicitudItem(
                     Text(
                         text = "›",
                         style = MaterialTheme.typography.titleMedium,
-                        color = AppleLabelTertiary,
+                        color = GsmLabelTertiary,
                         fontWeight = FontWeight.Light
                     )
                 }

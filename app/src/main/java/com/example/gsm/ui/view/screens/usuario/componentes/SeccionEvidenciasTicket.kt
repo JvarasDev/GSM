@@ -1,4 +1,6 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmBlue
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -49,8 +51,8 @@ fun SeccionEvidenciasTicket(
                     onClick = onTomarFoto,
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = TeamworkBlue.copy(alpha = 0.10f),
-                        contentColor = TeamworkBlue
+                        containerColor = GsmBlue.copy(alpha = 0.10f),
+                        contentColor = GsmBlue
                     ),
                     modifier = Modifier
                         .weight(1f)
@@ -64,7 +66,7 @@ fun SeccionEvidenciasTicket(
                 Button(
                     onClick = onSubirArchivo,
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     modifier = Modifier
                         .weight(1f)
                         .height(44.dp)
@@ -78,7 +80,7 @@ fun SeccionEvidenciasTicket(
             if (evidencias.isEmpty()) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = AppleBackground,
+                    color = GsmGroupedBg,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -130,14 +132,14 @@ fun SeccionEvidenciasTicket(
                                 ) {
                                     Surface(
                                         shape = CircleShape,
-                                        color = TeamworkBlue.copy(alpha = 0.12f),
+                                        color = GsmBlue.copy(alpha = 0.12f),
                                         modifier = Modifier.size(36.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
                                                 imageVector = FileUtil.obtenerIconoVectorSegunMime(ev.tipoArchivo),
                                                 contentDescription = null,
-                                                tint = TeamworkBlue,
+                                                tint = GsmBlue,
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
@@ -161,7 +163,7 @@ fun SeccionEvidenciasTicket(
                                 Icon(
                                     imageVector = Icons.Filled.Visibility,
                                     contentDescription = "Ver archivo",
-                                    tint = TeamworkBlue,
+                                    tint = GsmBlue,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }

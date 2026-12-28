@@ -176,6 +176,18 @@ class SolicitudViewModel(
         }
     }
 
+    fun marcarTodasNotificacionesLeidas(usuarioId: Int) {
+        viewModelScope.launch {
+            repo.marcarTodasNotificacionesLeidas(usuarioId)
+        }
+    }
+
+    fun marcarNotificacionesTicketLeidas(usuarioId: Int, solicitudId: Int) {
+        viewModelScope.launch {
+            repo.marcarNotificacionesTicketLeidas(usuarioId, solicitudId)
+        }
+    }
+
     fun cambiarFiltroAtrasadas(verSoloAtrasadas: Boolean, usuario: Usuario) {
         soloAtrasadas = verSoloAtrasadas
         cargarSolicitudes(usuario)
@@ -200,7 +212,8 @@ class SolicitudViewModel(
         uriEvidencia: String? = null,
         evidencias: List<ArchivoAdjunto> = emptyList(),
         esBorrador: Boolean = false,
-        alCrearConExito: () -> Unit = {}
+        alCrearConExito: () -> Unit = {},
+        alCrearConCodigo: (String) -> Unit = {}
     ) {
         if (cargando) return
         viewModelScope.launch {
@@ -224,7 +237,9 @@ class SolicitudViewModel(
 
                 if (resultado.isSuccess) {
                     val creada = resultado.getOrNull()
-                    mensaje = "Creada con código: ${creada?.codigoSeguimiento}"
+                    val codigo = creada?.codigoSeguimiento.orEmpty()
+                    mensaje = "Creada con código: $codigo"
+                    if (codigo.isNotBlank()) alCrearConCodigo(codigo)
                     alCrearConExito()
                 } else {
                     mensaje = resultado.exceptionOrNull()?.message ?: "Error al crear la solicitud"

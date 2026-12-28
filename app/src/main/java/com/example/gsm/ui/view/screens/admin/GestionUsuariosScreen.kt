@@ -21,14 +21,14 @@ import com.example.gsm.ui.view.components.EncabezadoPantalla
 import com.example.gsm.ui.view.screens.admin.componentes.FilaUsuarioItem
 import com.example.gsm.ui.view.screens.admin.componentes.SheetCrearUsuario
 import com.example.gsm.ui.view.screens.admin.componentes.TarjetaConteoRol
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.InactiveBadgeBg
 import com.example.gsm.ui.view.screens.usuario.componentes.InactiveBadgeText
 import com.example.gsm.ui.view.screens.usuario.componentes.OrangeBadgeText
 import com.example.gsm.ui.view.screens.usuario.componentes.PurpleBadgeText
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenBg
 import com.example.gsm.ui.view.screens.usuario.componentes.SuccessGreenText
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.AdminDashboardViewModel
 
 /**
@@ -81,7 +81,7 @@ fun GestionUsuariosScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 16.dp, vertical = 14.dp)
             .verticalScroll(rememberScrollState())
     ) {
@@ -93,7 +93,7 @@ fun GestionUsuariosScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // 2. Tarjetas Resumen de Roles en cuadrícula 2x2 (nombres completos con aire estilo iOS)
+        // 2. Tarjetas Resumen de Roles en cuadrícula 2x2 (nombres completos con aire limpio)
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -106,7 +106,7 @@ fun GestionUsuariosScreen(
                     titulo = "Clientes",
                     conteo = totalClientes,
                     icono = Icons.Filled.Person,
-                    color = TeamworkBlue,
+                    color = GsmBlue,
                     seleccionado = filtroRol == RolUsuario.CLIENTE,
                     onClick = { filtroRol = if (filtroRol == RolUsuario.CLIENTE) null else RolUsuario.CLIENTE },
                     modifier = Modifier.weight(1f)
@@ -212,7 +212,7 @@ fun GestionUsuariosScreen(
                 mostrarDialogoCrear = true
             },
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+            colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
@@ -234,7 +234,7 @@ fun GestionUsuariosScreen(
             value = textoBusqueda,
             onValueChange = { textoBusqueda = it },
             placeholder = { Text("Buscar por nombre, correo o empresa...") },
-            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = TeamworkBlue) },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = GsmBlue) },
             trailingIcon = {
                 if (textoBusqueda.isNotEmpty()) {
                     IconButton(onClick = { textoBusqueda = "" }) {
@@ -247,7 +247,7 @@ fun GestionUsuariosScreen(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = Color.White,
                 unfocusedContainerColor = Color.White,
-                focusedBorderColor = TeamworkBlue,
+                focusedBorderColor = GsmBlue,
                 unfocusedBorderColor = Color(0xFFE5E5EA)
             ),
             modifier = Modifier.fillMaxWidth()
@@ -271,7 +271,7 @@ fun GestionUsuariosScreen(
                     fontWeight = FontWeight.Bold
                 )
 
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
 
                 if (usuariosFiltrados.isEmpty()) {
                     Text(
@@ -298,7 +298,7 @@ fun GestionUsuariosScreen(
                             }
                         )
                         if (index < usuariosFiltrados.lastIndex) {
-                            HorizontalDivider(color = AppleBackground)
+                            HorizontalDivider(color = GsmGroupedBg)
                         }
                     }
                 }
@@ -408,7 +408,7 @@ fun GestionUsuariosScreen(
                 Icon(
                     imageVector = Icons.Filled.LockReset,
                     contentDescription = null,
-                    tint = TeamworkBlue,
+                    tint = GsmBlue,
                     modifier = Modifier.size(32.dp)
                 )
             },
@@ -433,7 +433,7 @@ fun GestionUsuariosScreen(
                         mostrarDialogoResetear = false
                         usuarioParaResetear = null
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text("Resetear a ${UsuarioRepository.DEFAULT_PASSWORD}")

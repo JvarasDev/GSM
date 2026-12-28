@@ -42,11 +42,11 @@ import com.example.gsm.data.model.PlanSoporte
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.data.repository.FlowPaymentRepository
 import com.example.gsm.ui.view.components.PantallaExitoCompleta
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.MetodoPagoPill
 import com.example.gsm.ui.view.screens.usuario.componentes.ModalCheckoutFlow
 import com.example.gsm.ui.view.screens.usuario.componentes.TarjetaPlanItem
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -81,7 +81,7 @@ fun PlanesSoporteScreen(
     var esFacturacionAnual by remember { mutableStateOf(false) }
     var mostrarModalFlow by remember { mutableStateOf(false) }
     var mensajeExitoFlow by remember { mutableStateOf<String?>(null) }
-    var metodoPagoSeleccionado by remember { mutableStateOf("WEBPAY") }
+    var metodoPagoSeleccionado by remember { mutableStateOf("TARJETA") }
     var cargandoPagoFlow by remember { mutableStateOf(false) }
     var tokenOrdenActual by remember { mutableStateOf<String?>(null) }
     var mostrarExitoPantallaCompleta by remember { mutableStateOf(false) }
@@ -133,7 +133,7 @@ fun PlanesSoporteScreen(
                 )
             )
         },
-        containerColor = AppleBackground
+        containerColor = GsmGroupedBg
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -421,7 +421,7 @@ fun PlanesSoporteScreen(
                     Surface(
                         onClick = { esFacturacionAnual = false },
                         shape = RoundedCornerShape(10.dp),
-                        color = if (!esFacturacionAnual) TeamworkBlue else Color.Transparent,
+                        color = if (!esFacturacionAnual) GsmBlue else Color.Transparent,
                         modifier = Modifier.weight(1f)
                     ) {
                         Box(
@@ -440,7 +440,7 @@ fun PlanesSoporteScreen(
                     Surface(
                         onClick = { esFacturacionAnual = true },
                         shape = RoundedCornerShape(10.dp),
-                        color = if (esFacturacionAnual) TeamworkBlue else Color.Transparent,
+                        color = if (esFacturacionAnual) GsmBlue else Color.Transparent,
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
@@ -534,7 +534,7 @@ fun PlanesSoporteScreen(
                                     Icon(
                                         imageVector = Icons.Filled.Lock,
                                         contentDescription = null,
-                                        tint = TeamworkBlue,
+                                        tint = GsmBlue,
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -562,10 +562,10 @@ fun PlanesSoporteScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        MetodoPagoPill(nombre = "💳 Webpay Plus", modifier = Modifier.weight(1f))
-                        MetodoPagoPill(nombre = "⚡ MACH", modifier = Modifier.weight(1f))
-                        MetodoPagoPill(nombre = "🏦 Khipu", modifier = Modifier.weight(1f))
-                        MetodoPagoPill(nombre = "🧾 Servipag", modifier = Modifier.weight(1f))
+                        MetodoPagoPill(nombre = "Tarjeta", modifier = Modifier.weight(1f))
+                        MetodoPagoPill(nombre = "Billetera", modifier = Modifier.weight(1f))
+                        MetodoPagoPill(nombre = "Transferencia", modifier = Modifier.weight(1f))
+                        MetodoPagoPill(nombre = "Cupón", modifier = Modifier.weight(1f))
                     }
                 }
             }

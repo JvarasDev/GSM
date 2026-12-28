@@ -1,4 +1,6 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmBlue
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -93,7 +95,7 @@ fun BarraFiltrosBandeja(
                         )
                     },
                     leadingIcon = {
-                        Icon(Icons.Filled.Search, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Filled.Search, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(20.dp))
                     },
                     trailingIcon = {
                         if (solicitudVm.textoBusqueda.isNotEmpty()) {
@@ -105,8 +107,8 @@ fun BarraFiltrosBandeja(
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = AppleInputFill,
-                        unfocusedContainerColor = AppleInputFill,
+                        focusedContainerColor = GsmGroupedBg,
+                        unfocusedContainerColor = GsmGroupedBg,
                         focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent
                     ),
@@ -116,8 +118,8 @@ fun BarraFiltrosBandeja(
                 FilledTonalIconButton(
                     onClick = onAbrirQr,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = TeamworkBlue.copy(alpha = 0.12f),
-                        contentColor = TeamworkBlue
+                        containerColor = GsmBlue.copy(alpha = 0.12f),
+                        contentColor = GsmBlue
                     ),
                     modifier = Modifier.size(48.dp)
                 ) {
@@ -127,8 +129,8 @@ fun BarraFiltrosBandeja(
                 FilledTonalIconButton(
                     onClick = { filtrosExpandidos = !filtrosExpandidos },
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = if (filtrosExpandidos || filtrosAvanzadosCount > 0) TeamworkBlue.copy(alpha = 0.14f) else AppleBackground,
-                        contentColor = if (filtrosExpandidos || filtrosAvanzadosCount > 0) TeamworkBlue else Color(0xFF475569)
+                        containerColor = if (filtrosExpandidos || filtrosAvanzadosCount > 0) GsmBlue.copy(alpha = 0.14f) else GsmGroupedBg,
+                        contentColor = if (filtrosExpandidos || filtrosAvanzadosCount > 0) GsmBlue else Color(0xFF475569)
                     ),
                     modifier = Modifier.size(48.dp)
                 ) {
@@ -229,7 +231,7 @@ fun BarraFiltrosBandeja(
                 exit = shrinkVertically() + fadeOut()
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    HorizontalDivider(color = AppleBackground)
+                    HorizontalDivider(color = GsmGroupedBg)
 
                     Row(
                         modifier = Modifier
@@ -258,7 +260,7 @@ fun BarraFiltrosBandeja(
                                         menuEstadoAbierto = false
                                     },
                                     trailingIcon = if (!estadoActivo) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                     } else null
                                 )
                                 DropdownMenuItem(
@@ -269,7 +271,7 @@ fun BarraFiltrosBandeja(
                                         menuEstadoAbierto = false
                                     },
                                     trailingIcon = if (solicitudVm.soloAtrasadas) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                     } else null
                                 )
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -283,7 +285,7 @@ fun BarraFiltrosBandeja(
                                             menuEstadoAbierto = false
                                         },
                                         trailingIcon = if (seleccionado) {
-                                            { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                            { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                         } else null
                                     )
                                 }
@@ -305,7 +307,7 @@ fun BarraFiltrosBandeja(
                                         menuPrioridadAbierto = false
                                     },
                                     trailingIcon = if (!prioActiva) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                     } else null
                                 )
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -318,7 +320,7 @@ fun BarraFiltrosBandeja(
                                             menuPrioridadAbierto = false
                                         },
                                         trailingIcon = if (seleccionada) {
-                                            { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                            { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                         } else null
                                     )
                                 }
@@ -349,7 +351,7 @@ fun BarraFiltrosBandeja(
                                             menuAsignacionAbierto = false
                                         },
                                         trailingIcon = if (!asignacionActiva) {
-                                            { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                            { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                         } else null
                                     )
                                     if (tecnicos.isNotEmpty()) {
@@ -363,7 +365,7 @@ fun BarraFiltrosBandeja(
                                                     menuAsignacionAbierto = false
                                                 },
                                                 trailingIcon = if (solicitudVm.tecnicoFiltroId == tec.id) {
-                                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                                 } else null
                                             )
                                         }
@@ -379,7 +381,7 @@ fun BarraFiltrosBandeja(
                                                     menuAsignacionAbierto = false
                                                 },
                                                 trailingIcon = if (solicitudVm.clienteFiltroId == cli.id) {
-                                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                                 } else null
                                             )
                                         }
@@ -411,8 +413,8 @@ private fun FiltroDropdownButton(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(10.dp),
-        color = if (activo) TeamworkBlue.copy(alpha = 0.10f) else AppleBackground,
-        border = BorderStroke(1.dp, if (activo) TeamworkBlue else Color(0xFFE5E5EA)),
+        color = if (activo) GsmBlue.copy(alpha = 0.10f) else GsmGroupedBg,
+        border = BorderStroke(1.dp, if (activo) GsmBlue else Color(0xFFE5E5EA)),
         modifier = Modifier
             .height(40.dp)
             .semantics {
@@ -429,12 +431,12 @@ private fun FiltroDropdownButton(
                 text = etiqueta,
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = if (activo) FontWeight.Bold else FontWeight.Medium,
-                color = if (activo) TeamworkBlue else Color(0xFF1C1C1E)
+                color = if (activo) GsmBlue else Color(0xFF1C1C1E)
             )
             Icon(
                 imageVector = Icons.Filled.ArrowDropDown,
                 contentDescription = null,
-                tint = if (activo) TeamworkBlue else Color(0xFF8E8E93),
+                tint = if (activo) GsmBlue else Color(0xFF8E8E93),
                 modifier = Modifier.size(18.dp)
             )
         }

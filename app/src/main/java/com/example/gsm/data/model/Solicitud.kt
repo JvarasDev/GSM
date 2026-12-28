@@ -2,7 +2,7 @@ package com.example.gsm.data.model
 
 data class Solicitud(
     val id: Int = 0,
-    val codigoSeguimiento: String, // Ej: "SOL-2026-0001" para WhatsApp
+    val codigoSeguimiento: String, // Ej: "SOL-2026-0001" para seguimiento
     val titulo: String,
     val descripcion: String,
     val categoria: CategoriaSolicitud,

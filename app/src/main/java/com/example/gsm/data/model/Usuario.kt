@@ -8,7 +8,7 @@ data class Usuario(
     val rol: RolUsuario,
     val empresa: String? = null,
     val telefono: String? = null,
-    val medioContacto: String? = "WhatsApp",
+    val medioContacto: String? = "Mensajería",
     val serviciosAsociados: String? = null,
     val plan: String = "PRO",
     val ticketsDisponibles: Int = 25,

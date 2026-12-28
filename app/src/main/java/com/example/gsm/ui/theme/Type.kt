@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Escala tipográfica inspirada en Apple HIG (San Francisco) con números tabulares para KPIs, SLA y códigos
+// Escala tipográfica limpia con números tabulares para KPIs, SLA y códigos
 val Typography = Typography(
     displaySmall = TextStyle(
         fontFamily = FontFamily.Default,

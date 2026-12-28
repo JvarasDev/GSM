@@ -40,7 +40,7 @@ class FlowPaymentRepositoryTest {
         rol = RolUsuario.CLIENTE,
         empresa = "Mi Empresa SpA",
         telefono = "+56912345678",
-        medioContacto = "WhatsApp",
+        medioContacto = "Mensajería",
         serviciosAsociados = null,
         plan = "SIN_PLAN",
         ticketsDisponibles = 0,

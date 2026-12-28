@@ -27,7 +27,7 @@ data class FlowStatusResponse(
 
 data class FlowPaymentData(
     @SerializedName("date") val date: String? = null,
-    @SerializedName("media") val media: String? = null, // Webpay, MACH, Khipu, etc.
+    @SerializedName("media") val media: String? = null, // Tarjeta, transferencia u otro medio
     @SerializedName("conversionDate") val conversionDate: String? = null,
     @SerializedName("conversionRate") val conversionRate: Double? = null,
     @SerializedName("amount") val amount: Double? = null,

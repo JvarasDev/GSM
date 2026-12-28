@@ -24,9 +24,9 @@ import com.example.gsm.data.model.Solicitud
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.ui.view.components.EncabezadoPantalla
 import com.example.gsm.ui.view.components.formatearFechaHora
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.EstadoVacioCard
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.SolicitudViewModel
 
 /**
@@ -64,7 +64,7 @@ fun ArchivoTicketsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         // 1. Cabecera con botón de retorno al Perfil
@@ -90,14 +90,14 @@ fun ArchivoTicketsScreen(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = TeamworkBlue.copy(alpha = 0.12f),
+                    color = GsmBlue.copy(alpha = 0.12f),
                     modifier = Modifier.size(36.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Filled.Archive,
                             contentDescription = null,
-                            tint = TeamworkBlue,
+                            tint = GsmBlue,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -126,7 +126,7 @@ fun ArchivoTicketsScreen(
                 onValueChange = { textoBusqueda = it },
                 placeholder = { Text("Buscar por código o título...") },
                 leadingIcon = {
-                    Icon(Icons.Filled.Search, contentDescription = null, tint = TeamworkBlue)
+                    Icon(Icons.Filled.Search, contentDescription = null, tint = GsmBlue)
                 },
                 trailingIcon = {
                     if (textoBusqueda.isNotEmpty()) {
@@ -140,7 +140,7 @@ fun ArchivoTicketsScreen(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
-                    focusedBorderColor = TeamworkBlue,
+                    focusedBorderColor = GsmBlue,
                     unfocusedBorderColor = Color(0xFFE5E5EA)
                 ),
                 modifier = Modifier.fillMaxWidth()
@@ -223,7 +223,7 @@ private fun TarjetaTicketArchivado(
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
-                    color = TeamworkBlue
+                    color = GsmBlue
                 )
                 Surface(
                     color = fondoEstado,
@@ -299,7 +299,7 @@ private fun TarjetaTicketArchivado(
                     Text(
                         text = if (esCancelada) "Revisar / Reabrir ›" else "Ver Detalle ›",
                         fontWeight = FontWeight.Bold,
-                        color = TeamworkBlue,
+                        color = GsmBlue,
                         style = MaterialTheme.typography.labelMedium
                     )
                 }

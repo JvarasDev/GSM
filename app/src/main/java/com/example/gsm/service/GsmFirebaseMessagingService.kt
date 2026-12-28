@@ -56,6 +56,7 @@ class GsmFirebaseMessagingService : FirebaseMessagingService() {
         val usuarioDestinoId = remoteMessage.data["usuarioDestinoId"]?.toIntOrNull() ?: 1
         val esChat = tipoEvento.contains("CHAT", ignoreCase = true) ||
             tipoEvento.contains("MENSAJE", ignoreCase = true)
+        val esSla = tipoEvento.contains("SLA", ignoreCase = true)
 
         // Resuelve solicitudId por código si el payload solo trajo codigoSeguimiento para abrir el ticket correcto
         serviceScope.launch {
@@ -67,13 +68,17 @@ class GsmFirebaseMessagingService : FirebaseMessagingService() {
                     solicitudIdDirecto
                 }
 
+                val suprimirPopup = esChat && solicitudIdResuelto > 0 &&
+                    solicitudIdResuelto == GsmNotificationHelper.ticketChatActivoId
+
                 GsmNotificationHelper.mostrarNotificacionNativa(
                     context = applicationContext,
                     titulo = titulo,
                     mensaje = cuerpo,
                     solicitudId = solicitudIdResuelto,
                     codigoTicket = codigoTicket,
-                    esChat = esChat
+                    esChat = esChat,
+                    esSla = esSla
                 )
 
                 db.notificacionDao().insertar(
@@ -83,7 +88,7 @@ class GsmFirebaseMessagingService : FirebaseMessagingService() {
                         titulo = titulo,
                         mensaje = cuerpo,
                         tipoEvento = tipoEvento,
-                        leida = false,
+                        leida = suprimirPopup,
                         fechaCreacion = System.currentTimeMillis()
                     )
                 )

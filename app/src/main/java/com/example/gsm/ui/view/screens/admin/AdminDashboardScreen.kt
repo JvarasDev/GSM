@@ -27,8 +27,8 @@ import com.example.gsm.ui.view.screens.admin.componentes.CargaTecnicosCard
 import com.example.gsm.ui.view.screens.admin.componentes.DistribucionEstadosCard
 import com.example.gsm.ui.view.screens.admin.componentes.MatrizPrioridadesGrid
 import com.example.gsm.ui.view.screens.admin.componentes.MonitorSlaCard
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.AdminDashboardViewModel
 import java.util.Locale
 
@@ -59,7 +59,7 @@ fun AdminDashboardScreen(
         onRefresh = { dashboardVm.refrescarTotalRemoto() },
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
     ) {
         Column(
             modifier = Modifier
@@ -141,7 +141,7 @@ fun AdminDashboardScreen(
                 Button(
                     onClick = alIrAGestionUsuarios,
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)

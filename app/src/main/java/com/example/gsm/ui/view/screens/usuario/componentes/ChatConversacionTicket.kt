@@ -1,4 +1,5 @@
 package com.example.gsm.ui.view.screens.usuario.componentes
+import com.example.gsm.ui.theme.GsmBlue
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -33,14 +34,14 @@ import com.example.gsm.ui.view.components.DatosEvidenciaVisualizar
 import com.example.gsm.ui.view.components.formatearFechaHora
 import com.example.gsm.util.FileUtil
 
-// Paleta GSM estilo Apple Messages (sin imitar WhatsApp)
-private val ChatSentBg = TeamworkBlue
+// Paleta GSM estilo mensajería GSM
+private val ChatSentBg = GsmBlue
 private val ChatReceivedBg = Color.White
 private val ChatSenderTech = Color(0xFF0F766E)
 private val ChatSenderClient = Color(0xFF0284C7)
 
 /**
- * Píldora de Fecha Flotante ("Hoy", "Ayer", etc.) como en WhatsApp o Telegram.
+ * Píldora de Fecha Flotante ("Hoy", "Ayer", etc.) como en apps de mensajería.
  */
 @Composable
 fun ChipFechaConversacion(fechaTexto: String) {
@@ -97,7 +98,7 @@ fun ChipEventoTransicion(texto: String) {
 
 /**
  * Burbuja de chat con experiencia social auténtica:
- * - Mensajes propios a la derecha con verde WhatsApp (#E7FFDB) y doble check azul (#34B7F1).
+ * - Mensajes propios a la derecha con burbuja destacada (#E7FFDB) y doble check azul (#34B7F1).
  * - Mensajes recibidos a la izquierda en blanco puro con nombre del remitente en color de acento.
  * - Soporte para miniaturas de fotos inline clicables para visor a pantalla completa.
  */
@@ -194,7 +195,7 @@ fun BurbujaChatWhatsApp(
         return
     }
 
-    // Caso 3: Mensaje de Chat conversacional (estilo Apple Messages / GSM)
+    // Caso 3: Mensaje de Chat conversacional (estilo mensajería GSM)
     val esMiMensaje = (evento.usuarioId == usuarioActualId) || (evento.perfilUsuario == usuarioActualRol)
     val alineacion = if (esMiMensaje) Alignment.End else Alignment.Start
     val colorBurbuja = if (esMiMensaje) ChatSentBg else ChatReceivedBg
@@ -324,13 +325,13 @@ fun BurbujaChatWhatsApp(
                                 Icon(
                                     imageVector = Icons.Filled.AttachFile,
                                     contentDescription = null,
-                                    tint = if (esMiMensaje) Color.White else TeamworkBlue,
+                                    tint = if (esMiMensaje) Color.White else GsmBlue,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
                                     text = ruta.substringAfterLast("/"),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (esMiMensaje) Color.White else TeamworkBlue,
+                                    color = if (esMiMensaje) Color.White else GsmBlue,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1
                                 )

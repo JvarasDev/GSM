@@ -20,8 +20,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.gsm.ui.theme.AppleGroupedBg
-import com.example.gsm.ui.theme.AppleLabelPrimary
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmLabelPrimary
 import com.example.gsm.ui.theme.GsmRedBg
 import com.example.gsm.ui.theme.GsmRedText
 import com.example.gsm.ui.view.components.GsmDialog
@@ -63,7 +63,7 @@ fun TarjetaCierreCalificacionCliente(
             Text(
                 text = "El equipo técnico finalizó la atención. Califica el servicio y confirma tu conformidad para cerrar el caso.",
                 style = MaterialTheme.typography.bodySmall,
-                color = AppleLabelPrimary
+                color = GsmLabelPrimary
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -118,7 +118,7 @@ fun TarjetaCierreCalificacionCliente(
 }
 
 /**
- * Diálogo unificado estilo Apple para ingresar motivo de cancelación o solicitud de anulación.
+ * Diálogo unificado limpio GSM para ingresar motivo de cancelación o solicitud de anulación.
  */
 @Composable
 fun DialogoMotivoTicket(
@@ -155,7 +155,7 @@ fun DialogoMotivoTicket(
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = Color.White,
-                    unfocusedContainerColor = AppleGroupedBg,
+                    unfocusedContainerColor = GsmGroupedBg,
                     unfocusedBorderColor = Color.Transparent
                 )
             )

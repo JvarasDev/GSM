@@ -31,8 +31,8 @@ import com.example.gsm.R
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.data.repository.UsuarioRepository
 import com.example.gsm.ui.view.components.shakeOnError
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.AuthViewModel
 
 @Composable
@@ -53,7 +53,7 @@ fun CambiarPasswordObligatorioScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 24.dp, vertical = 20.dp)
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Center,
@@ -77,7 +77,7 @@ fun CambiarPasswordObligatorioScreen(
             }
             Surface(
                 shape = CircleShape,
-                color = TeamworkBlue,
+                color = GsmBlue,
                 shadowElevation = 3.dp,
                 modifier = Modifier
                     .size(28.dp)
@@ -204,7 +204,7 @@ fun CambiarPasswordObligatorioScreen(
                     },
                     enabled = !authVm.cambiandoPasswordObligatorio && nuevaPassword.isNotBlank() && confirmacion.isNotBlank(),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)

@@ -2,19 +2,19 @@ package com.example.gsm.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Paleta unificada Apple HIG + GSM (fuente única de verdad)
+// Paleta unificada GSM (fuente única de verdad)
 val GsmBlue = Color(0xFF0066FF)
 val GsmBlueDark = Color(0xFF3B82F6)
 val GsmBlueTint = Color(0xFFE8F1FF)
 
-val AppleGroupedBg = Color(0xFFF2F2F7)
-val AppleSurface = Color(0xFFFFFFFF)
-val AppleFill = Color(0xFFE9E9EB)
-val AppleSeparator = Color(0xFFE5E5EA)
+val GsmGroupedBg = Color(0xFFF2F2F7)
+val GsmSurface = Color(0xFFFFFFFF)
+val GsmFill = Color(0xFFE9E9EB)
+val GsmSeparator = Color(0xFFE5E5EA)
 
-val AppleLabelPrimary = Color(0xFF1C1C1E)
-val AppleLabelSecondary = Color(0xFF636366) // Contraste WCAG AA (> 5.4:1 sobre #F2F2F7)
-val AppleLabelTertiary = Color(0xFF8E8E93)
+val GsmLabelPrimary = Color(0xFF1C1C1E)
+val GsmLabelSecondary = Color(0xFF636366) // Contraste WCAG AA (> 5.4:1 sobre #F2F2F7)
+val GsmLabelTertiary = Color(0xFF8E8E93)
 
 val DarkGroupedBg = Color(0xFF000000)
 val DarkSurface = Color(0xFF1C1C1E)

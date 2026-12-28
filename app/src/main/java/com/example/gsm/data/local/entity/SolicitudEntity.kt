@@ -26,13 +26,13 @@ import androidx.room.PrimaryKey
         Index(value = ["tecnicoId"]),
         Index(value = ["estado", "esBorrador"]),
         Index(value = ["prioridad"]),
-        Index(value = ["codigoSeguimiento"], unique = true) // Búsqueda indexada vía WhatsApp
+        Index(value = ["codigoSeguimiento"], unique = true) // Búsqueda indexada por mensajería
     ]
 )
 data class SolicitudEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val codigoSeguimiento: String, // Identificador visible para cliente y WhatsApp (ej: SOL-2026-001)
+    val codigoSeguimiento: String, // Identificador visible para cliente y seguimiento (ej: SOL-2026-001)
     val titulo: String,
     val descripcion: String,
     val categoria: String, // DESARROLLO_WEB, HOSTING, INCIDENTE_TECNICO, etc.

@@ -18,7 +18,7 @@ import java.io.FileOutputStream
 
 /**
  * Generador estilizado de códigos QR (módulos redondeados + corrección de errores Q + marca central GSM)
- * y exportación de credencial limpia en PNG para compartir por WhatsApp / correo.
+ * y exportación de credencial limpia en PNG para compartir por mensajería o correo.
  */
 object QrCodeUtil {
 
@@ -169,13 +169,13 @@ object QrCodeUtil {
     }
 
     /**
-     * Comparte la credencial QR como imagen PNG junto con el texto estructurado por WhatsApp / Apps.
+     * Comparte la credencial QR como imagen PNG junto con el texto estructurado por apps de mensajería.
      */
     fun compartirQrConTexto(
         context: Context,
         codigo: String,
         texto: String,
-        tituloChooser: String = "Compartir Pase QR por WhatsApp",
+        tituloChooser: String = "Compartir Pase QR",
         tituloTicket: String? = null,
         referenciaTicket: String? = null
     ) {

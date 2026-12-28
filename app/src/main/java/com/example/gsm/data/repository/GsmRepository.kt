@@ -19,7 +19,7 @@ import android.util.Log
 
 /**
  * REPOSITORIO PRINCIPAL (FACHADA / COORDINADOR)
- * Centraliza la comunicación entre Solicitudes, Historial, Evidencias, Notificaciones y WhatsApp.
+ * Centraliza la comunicación entre Solicitudes, Historial, Evidencias, Notificaciones y mensajería.
  * Aplica control de acceso basado en roles (RBAC - OWASP M1/A01) exigido en Págs. 6, 7, 8 y 15 del PDF.
  */
 class GsmRepository(
@@ -933,6 +933,12 @@ class GsmRepository(
     fun contarNotificacionesNoLeidas(usuarioId: Int) = notificacionRepo.contarNoLeidas(usuarioId)
 
     suspend fun marcarNotificacionLeida(id: Int) = notificacionRepo.marcarComoLeida(id)
+
+    suspend fun marcarTodasNotificacionesLeidas(usuarioId: Int) =
+        notificacionRepo.marcarTodasComoLeidas(usuarioId)
+
+    suspend fun marcarNotificacionesTicketLeidas(usuarioId: Int, solicitudId: Int) =
+        notificacionRepo.marcarLeidasPorSolicitud(usuarioId, solicitudId)
 
     // -------------------------------------------------------------
     // 4. DASHBOARD Y MÉTRICAS (Criterios 29 y 30)

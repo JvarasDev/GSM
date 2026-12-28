@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
@@ -32,6 +33,7 @@ import com.google.firebase.messaging.FirebaseMessaging
 class MainActivity : ComponentActivity() {
 
     private var solicitudIdInicialState by mutableIntStateOf(0)
+    private var destinoInicialState by mutableStateOf(GsmNotificationHelper.DESTINO_DETALLE)
 
     // Lanzador reactivo para solicitar permiso de notificaciones push en Android 13+ (API 33+)
     private val requestNotificationPermissionLauncher =
@@ -78,8 +80,10 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // 4. Capturar id de solicitud si la app se abrió desde una notificación push
+        // 4. Capturar id de solicitud y destino si la app se abrió desde una notificación push
         solicitudIdInicialState = intent.getIntExtra(GsmNotificationHelper.EXTRA_SOLICITUD_ID, 0)
+        destinoInicialState = intent.getStringExtra(GsmNotificationHelper.EXTRA_DESTINO)
+            ?: GsmNotificationHelper.DESTINO_DETALLE
 
         // 5. Inicializamos Base de Datos Room (con datos ficticios automáticos)
         val db = GsmDatabase.getInstance(applicationContext)
@@ -124,6 +128,7 @@ class MainActivity : ComponentActivity() {
                         detalleVm = detalleVm,
                         dashboardVm = dashboardVm,
                         solicitudIdInicial = solicitudIdInicialState,
+                        destinoInicial = destinoInicialState,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -136,6 +141,8 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         val id = intent.getIntExtra(GsmNotificationHelper.EXTRA_SOLICITUD_ID, 0)
         if (id > 0) {
+            destinoInicialState = intent.getStringExtra(GsmNotificationHelper.EXTRA_DESTINO)
+                ?: GsmNotificationHelper.DESTINO_DETALLE
             solicitudIdInicialState = id
         }
     }

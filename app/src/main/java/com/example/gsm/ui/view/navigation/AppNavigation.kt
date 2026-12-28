@@ -52,7 +52,7 @@ import com.example.gsm.R
 import com.example.gsm.ui.view.components.GsmToastHost
 import com.example.gsm.ui.view.components.GsmToastMensaje
 import com.example.gsm.ui.view.components.GsmToastTipo
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.ui.view.screens.admin.AdminDashboardScreen
@@ -74,9 +74,10 @@ import com.example.gsm.ui.viewmodel.AdminDashboardViewModel
 import com.example.gsm.ui.viewmodel.AuthViewModel
 import com.example.gsm.ui.viewmodel.DetalleSolicitudViewModel
 import com.example.gsm.ui.viewmodel.SolicitudViewModel
+import com.example.gsm.util.GsmNotificationHelper
 
 /**
- * Controlador de navegación centralizado (KISS & Teamwork Desk UX).
+ * Controlador de navegación centralizado (KISS & UX directa).
  *
  * Arquitectura de 4 pestañas fijas y predecibles:
  * 1. Bandeja: Solicitudes activas en curso.
@@ -91,10 +92,16 @@ fun AppNavigation(
     detalleVm: DetalleSolicitudViewModel,
     dashboardVm: AdminDashboardViewModel,
     solicitudIdInicial: Int = 0,
+    destinoInicial: String = GsmNotificationHelper.DESTINO_DETALLE,
     modifier: Modifier = Modifier
 ) {
     val usuarioActual = authVm.usuarioActual
-    var pantallaActual by rememberSaveable { mutableStateOf(if (solicitudIdInicial > 0) "detalle" else "bandeja") }
+    val rutaInicial = when {
+        solicitudIdInicial > 0 && destinoInicial == GsmNotificationHelper.DESTINO_CHAT -> "chat"
+        solicitudIdInicial > 0 -> "detalle"
+        else -> "bandeja"
+    }
+    var pantallaActual by rememberSaveable { mutableStateOf(rutaInicial) }
     var solicitudSeleccionadaId by rememberSaveable { mutableIntStateOf(solicitudIdInicial) }
     var origenDetalle by rememberSaveable { mutableStateOf("bandeja") }
     var origenChat by rememberSaveable { mutableStateOf("detalle") }
@@ -103,10 +110,11 @@ fun AppNavigation(
     var origenPlanes by rememberSaveable { mutableStateOf("wallet") }
     var mostrandoSplash by rememberSaveable { mutableStateOf(true) }
 
-    LaunchedEffect(solicitudIdInicial) {
+    LaunchedEffect(solicitudIdInicial, destinoInicial) {
         if (solicitudIdInicial > 0) {
             solicitudSeleccionadaId = solicitudIdInicial
-            pantallaActual = "detalle"
+            pantallaActual = if (destinoInicial == GsmNotificationHelper.DESTINO_CHAT) "chat" else "detalle"
+            if (destinoInicial == GsmNotificationHelper.DESTINO_CHAT) origenChat = "mensajes"
         }
     }
 
@@ -172,7 +180,7 @@ fun AppNavigation(
                 }
             }
 
-            // 1. CONTENIDO DE LA PANTALLA ACTIVA (+ Toast flotante global estilo Dynamic Island)
+            // 1. CONTENIDO DE LA PANTALLA ACTIVA (+ Toast flotante global flotante superior)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -195,7 +203,11 @@ fun AppNavigation(
                     "crear" -> CrearSolicitudScreen(
                         cliente = usuarioActual,
                         solicitudVm = solicitudVm,
-                        alVolver = { pantallaActual = "bandeja" }
+                        alVolver = { pantallaActual = "bandeja" },
+                        alIrAPlanes = {
+                            origenPlanes = "crear"
+                            pantallaActual = "planes"
+                        }
                     )
 
                     "detalle" -> DetalleSolicitudScreen(
@@ -214,7 +226,10 @@ fun AppNavigation(
                         usuario = usuarioActual,
                         detalleVm = detalleVm,
                         alVolver = { pantallaActual = origenChat },
-                        alIrADetalle = { pantallaActual = "detalle" }
+                        alIrADetalle = { pantallaActual = "detalle" },
+                        onMarcarLeidas = {
+                            solicitudVm.marcarNotificacionesTicketLeidas(usuarioActual.id, solicitudSeleccionadaId)
+                        }
                     )
 
                     "mensajes" -> BandejaMensajesScreen(
@@ -228,6 +243,11 @@ fun AppNavigation(
                         alIrACrear = {
                             solicitudVm.limpiarMensaje()
                             pantallaActual = "crear"
+                        },
+                        alIrADetalle = { id ->
+                            solicitudSeleccionadaId = id
+                            origenDetalle = "mensajes"
+                            pantallaActual = "detalle"
                         }
                     )
 
@@ -396,9 +416,9 @@ fun AppNavigation(
             val mostrarBarra = pantallaActual != "chat" && pantallaActual != "planes" && pantallaActual != "planes_onboarding" && pantallaActual != "crear" && pantallaActual != "mi_empresa"
             val haptic = LocalHapticFeedback.current
             val navItemColors = NavigationBarItemDefaults.colors(
-                indicatorColor = TeamworkBlue.copy(alpha = 0.10f),
-                selectedIconColor = TeamworkBlue,
-                selectedTextColor = TeamworkBlue,
+                indicatorColor = GsmBlue.copy(alpha = 0.10f),
+                selectedIconColor = GsmBlue,
+                selectedTextColor = GsmBlue,
                 unselectedIconColor = Color(0xFF64748B),
                 unselectedTextColor = Color(0xFF64748B)
             )
@@ -477,7 +497,7 @@ fun AppNavigation(
                                 icon = {
                                     Surface(
                                         shape = CircleShape,
-                                        color = TeamworkBlue,
+                                        color = GsmBlue,
                                         shadowElevation = 3.dp,
                                         modifier = Modifier.size(36.dp)
                                     ) {
@@ -495,7 +515,7 @@ fun AppNavigation(
                                     Text(
                                         text = stringResource(R.string.nav_nuevo),
                                         fontWeight = FontWeight.Bold,
-                                        color = TeamworkBlue,
+                                        color = GsmBlue,
                                         fontSize = 11.sp,
                                         maxLines = 1,
                                         softWrap = false,

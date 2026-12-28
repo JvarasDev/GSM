@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.gsm.data.model.EstadoSolicitud
 import com.example.gsm.data.model.PrioridadSolicitud
-import com.example.gsm.ui.theme.AppleGroupedBg
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.theme.GsmAmberBg
 import com.example.gsm.ui.theme.GsmAmberText
 import com.example.gsm.ui.theme.GsmBlue
@@ -41,10 +41,7 @@ import com.example.gsm.ui.theme.GsmRedText
 // -------------------------------------------------------------------------
 // Alias compatibles que apuntan a la fuente única de verdad en ui/theme/Color.kt
 // -------------------------------------------------------------------------
-val AppleBackground = AppleGroupedBg
-val AppleInputFill = AppleGroupedBg
 val ChatBackground = GsmChatBg
-val TeamworkBlue = GsmBlue
 val InternalNoteBg = GsmAmberBg
 val InternalNoteText = GsmAmberText
 val SuccessGreenBg = GsmGreenBg
@@ -59,7 +56,7 @@ val InactiveBadgeBg = GsmRedBg
 val InactiveBadgeText = Color(0xFFC62828)
 
 /**
- * Título de sección en mayúsculas estilo iOS Settings.
+ * Título de sección en mayúsculas de ajustes agrupados.
  */
 @Composable
 fun SeccionTitulo(texto: String) {
@@ -139,7 +136,7 @@ fun EstadoVacioCard(
         ) {
             Surface(
                 shape = CircleShape,
-                color = AppleBackground,
+                color = GsmGroupedBg,
                 modifier = Modifier.size(64.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {

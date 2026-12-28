@@ -50,13 +50,13 @@ enum class PlanSoporte(
         slaRespuesta = "< 4 Horas",
         limiteTicketsTexto = "25 Tickets / semana (~100 al mes)",
         horarioSoporte = "6x12 (Lunes a Sábado 08:00 - 20:00)",
-        canales = listOf("WhatsApp Corporativo", "App Móvil & Web", "Mesa Telefónica"),
+        canales = listOf("Mensajería Corporativa", "App Móvil & Web", "Mesa Telefónica"),
         beneficiosClave = listOf(
             "25 Solicitudes de soporte por semana",
             "SLA prioritario garantizado < 4 hrs",
             "Horario extendido 6x12 (incluye Sábados)",
             "2 Sesiones de asistencia remota mensual",
-            "Atención directa por WhatsApp corporativo",
+            "Atención directa por mensajería corporativa",
             "Asignación preferente de técnicos senior"
         ),
         colorHex = 0xFF0066FF,
@@ -73,7 +73,7 @@ enum class PlanSoporte(
         slaRespuesta = "< 15 Minutos",
         limiteTicketsTexto = "Tickets Ilimitados (24/7/365)",
         horarioSoporte = "24/7/365 Non-Stop Continuo",
-        canales = listOf("Línea VIP 24/7", "WhatsApp Dedicado", "Ingeniero On-Site"),
+        canales = listOf("Línea VIP 24/7", "Mensajería Dedicada", "Ingeniero On-Site"),
         beneficiosClave = listOf(
             "Tickets e intervenciones ilimitadas semanales",
             "SLA crítico inmediato < 15 minutos",

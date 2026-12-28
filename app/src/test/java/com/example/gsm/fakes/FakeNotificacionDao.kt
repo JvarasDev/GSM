@@ -51,4 +51,11 @@ class FakeNotificacionDao : NotificacionDao {
         }
         emitir()
     }
+
+    override suspend fun marcarLeidasPorSolicitud(usuarioId: Int, solicitudId: Int) {
+        notificaciones.replaceAll {
+            if (it.usuarioDestinoId == usuarioId && it.solicitudId == solicitudId) it.copy(leida = true) else it
+        }
+        emitir()
+    }
 }

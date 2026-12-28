@@ -38,14 +38,13 @@ import com.example.gsm.ui.view.components.GsmMenuItem
 import com.example.gsm.ui.view.components.QrScannerModal
 import com.example.gsm.ui.view.components.QrNoEncontradoDialog
 import com.example.gsm.ui.view.components.SkeletonPaseWallet
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
-import com.example.gsm.ui.view.screens.usuario.componentes.AppleInputFill
+import com.example.gsm.ui.theme.GsmGroupedBg
 import com.example.gsm.ui.view.screens.usuario.componentes.TarjetaWalletTicket
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.viewmodel.SolicitudViewModel
 
 /**
- * Pantalla Billetera de Pases Digitales (Estilo Apple Wallet).
+ * Pantalla Billetera de Pases Digitales (ESTILO CREDENCIAL DIGITAL).
  * Rediseñada con buscador rápido, filtros mediante menús desplegables (DropdownMenu)
  * y presentación visual de tickets troquelados con códigos QR.
  */
@@ -120,10 +119,10 @@ fun WalletTicketsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
-        // 1. ENCABEZADO APPLE WALLET
+        // 1. ENCABEZADO BILLETERA QR
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -141,13 +140,13 @@ fun WalletTicketsScreen(
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Surface(
-                        color = TeamworkBlue.copy(alpha = 0.12f),
+                        color = GsmBlue.copy(alpha = 0.12f),
                         shape = CircleShape
                     ) {
                         Text(
                             text = "${listaFiltrada.size} pases",
                             style = MaterialTheme.typography.labelSmall,
-                            color = TeamworkBlue,
+                            color = GsmBlue,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                         )
@@ -166,7 +165,7 @@ fun WalletTicketsScreen(
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = Color.White,
-                    contentColor = TeamworkBlue
+                    contentColor = GsmBlue
                 ),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                 elevation = ButtonDefaults.filledTonalButtonElevation(defaultElevation = 1.dp)
@@ -202,7 +201,7 @@ fun WalletTicketsScreen(
                         )
                     },
                     leadingIcon = {
-                        Icon(Icons.Filled.Search, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Filled.Search, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(20.dp))
                     },
                     trailingIcon = {
                         if (textoBusqueda.isNotEmpty()) {
@@ -214,15 +213,15 @@ fun WalletTicketsScreen(
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = AppleInputFill,
-                        unfocusedContainerColor = AppleInputFill,
+                        focusedContainerColor = GsmGroupedBg,
+                        unfocusedContainerColor = GsmGroupedBg,
                         focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent
                     ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                HorizontalDivider(color = AppleBackground)
+                HorizontalDivider(color = GsmGroupedBg)
 
                 // FILTROS DESPLEGABLES
                 Row(
@@ -245,10 +244,10 @@ fun WalletTicketsScreen(
                         Surface(
                             onClick = { menuEstadoAbierto = true },
                             shape = RoundedCornerShape(10.dp),
-                            color = if (estadoActivo) TeamworkBlue.copy(alpha = 0.10f) else Color(0xFFF2F2F7),
+                            color = if (estadoActivo) GsmBlue.copy(alpha = 0.10f) else Color(0xFFF2F2F7),
                             border = BorderStroke(
                                 1.dp,
-                                if (estadoActivo) TeamworkBlue else Color(0xFFE5E5EA)
+                                if (estadoActivo) GsmBlue else Color(0xFFE5E5EA)
                             ),
                             modifier = Modifier.height(38.dp)
                         ) {
@@ -261,12 +260,12 @@ fun WalletTicketsScreen(
                                     text = etiquetaEstado,
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = if (estadoActivo) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (estadoActivo) TeamworkBlue else Color(0xFF1C1C1E)
+                                    color = if (estadoActivo) GsmBlue else Color(0xFF1C1C1E)
                                 )
                                 Icon(
                                     imageVector = Icons.Filled.ArrowDropDown,
                                     contentDescription = null,
-                                    tint = if (estadoActivo) TeamworkBlue else Color(0xFF8E8E93),
+                                    tint = if (estadoActivo) GsmBlue else Color(0xFF8E8E93),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -328,10 +327,10 @@ fun WalletTicketsScreen(
                         Surface(
                             onClick = { menuPrioridadAbierto = true },
                             shape = RoundedCornerShape(10.dp),
-                            color = if (prioActiva) TeamworkBlue.copy(alpha = 0.10f) else Color(0xFFF2F2F7),
+                            color = if (prioActiva) GsmBlue.copy(alpha = 0.10f) else Color(0xFFF2F2F7),
                             border = BorderStroke(
                                 1.dp,
-                                if (prioActiva) TeamworkBlue else Color(0xFFE5E5EA)
+                                if (prioActiva) GsmBlue else Color(0xFFE5E5EA)
                             ),
                             modifier = Modifier.height(38.dp)
                         ) {
@@ -344,12 +343,12 @@ fun WalletTicketsScreen(
                                     text = etiquetaPrio,
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = if (prioActiva) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (prioActiva) TeamworkBlue else Color(0xFF1C1C1E)
+                                    color = if (prioActiva) GsmBlue else Color(0xFF1C1C1E)
                                 )
                                 Icon(
                                     imageVector = Icons.Filled.ArrowDropDown,
                                     contentDescription = null,
-                                    tint = if (prioActiva) TeamworkBlue else Color(0xFF8E8E93),
+                                    tint = if (prioActiva) GsmBlue else Color(0xFF8E8E93),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -366,7 +365,7 @@ fun WalletTicketsScreen(
                                     menuPrioridadAbierto = false
                                 },
                                 trailingIcon = if (filtroPrioridad == null) {
-                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                 } else null
                             )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -390,7 +389,7 @@ fun WalletTicketsScreen(
                                         menuPrioridadAbierto = false
                                     },
                                     trailingIcon = if (seleccionada) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                     } else null
                                 )
                             }
@@ -405,10 +404,10 @@ fun WalletTicketsScreen(
                         Surface(
                             onClick = { menuCategoriaAbierto = true },
                             shape = RoundedCornerShape(10.dp),
-                            color = if (catActiva) TeamworkBlue.copy(alpha = 0.10f) else Color(0xFFF2F2F7),
+                            color = if (catActiva) GsmBlue.copy(alpha = 0.10f) else Color(0xFFF2F2F7),
                             border = BorderStroke(
                                 1.dp,
-                                if (catActiva) TeamworkBlue else Color(0xFFE5E5EA)
+                                if (catActiva) GsmBlue else Color(0xFFE5E5EA)
                             ),
                             modifier = Modifier.height(38.dp)
                         ) {
@@ -421,13 +420,13 @@ fun WalletTicketsScreen(
                                     text = etiquetaCat,
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = if (catActiva) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (catActiva) TeamworkBlue else Color(0xFF1C1C1E),
+                                    color = if (catActiva) GsmBlue else Color(0xFF1C1C1E),
                                     maxLines = 1
                                 )
                                 Icon(
                                     imageVector = Icons.Filled.ArrowDropDown,
                                     contentDescription = null,
-                                    tint = if (catActiva) TeamworkBlue else Color(0xFF8E8E93),
+                                    tint = if (catActiva) GsmBlue else Color(0xFF8E8E93),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -444,7 +443,7 @@ fun WalletTicketsScreen(
                                     menuCategoriaAbierto = false
                                 },
                                 trailingIcon = if (filtroCategoria == null) {
-                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                    { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                 } else null
                             )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -462,7 +461,7 @@ fun WalletTicketsScreen(
                                         menuCategoriaAbierto = false
                                     },
                                     trailingIcon = if (seleccionada) {
-                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp)) }
+                                        { Icon(Icons.Filled.Check, contentDescription = null, tint = GsmBlue, modifier = Modifier.size(16.dp)) }
                                     } else null
                                 )
                             }
@@ -539,14 +538,14 @@ fun WalletTicketsScreen(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = AppleBackground,
+                        color = GsmGroupedBg,
                         modifier = Modifier.size(64.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Rounded.ConfirmationNumber,
                                 contentDescription = null,
-                                tint = TeamworkBlue,
+                                tint = GsmBlue,
                                 modifier = Modifier.size(28.dp)
                             )
                         }

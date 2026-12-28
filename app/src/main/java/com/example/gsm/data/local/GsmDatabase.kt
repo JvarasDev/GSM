@@ -139,7 +139,7 @@ abstract class GsmDatabase : RoomDatabase() {
                 rol = "SUPERVISOR",
                 empresa = "GSM Auditoría y Calidad",
                 telefono = "+56900006666",
-                medioContacto = "WhatsApp"
+                medioContacto = "Mensajería"
             )
             // Si ya existe el usuario 1, garantizamos igualmente el rol 4 (SUPERVISOR) sin recrear la BD
             if (usuarioDao.obtenerUsuarioPorId(1) != null) {
@@ -162,7 +162,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     rol = "CLIENTE",
                     empresa = "Pyme Soluciones Alfa Ltda.",
                     telefono = "+56900001111",
-                    medioContacto = "WhatsApp",
+                    medioContacto = "Mensajería",
                     serviciosAsociados = "Hosting, Desarrollo Web, Soporte de Correo"
                 ),
                 UsuarioEntity(
@@ -173,7 +173,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     rol = "ADMINISTRADOR",
                     empresa = "GSM Servicios Digitales",
                     telefono = "+56900002222",
-                    medioContacto = "WhatsApp"
+                    medioContacto = "Mensajería"
                 ),
                 UsuarioEntity(
                     id = 3,
@@ -183,7 +183,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     rol = "TECNICO",
                     empresa = "GSM Área Infraestructura",
                     telefono = "+56900003333",
-                    medioContacto = "WhatsApp"
+                    medioContacto = "Mensajería"
                 ),
                 UsuarioEntity(
                     id = 4,
@@ -193,7 +193,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     rol = "TECNICO",
                     empresa = "GSM Área Desarrollo Web",
                     telefono = "+56900004444",
-                    medioContacto = "WhatsApp"
+                    medioContacto = "Mensajería"
                 ),
                 UsuarioEntity(
                     id = 5,
@@ -203,7 +203,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     rol = "TECNICO",
                     empresa = "GSM Área Infraestructura",
                     telefono = "+56900005555",
-                    medioContacto = "WhatsApp"
+                    medioContacto = "Mensajería"
                 ),
                 supervisorDemo,
                 UsuarioEntity(
@@ -214,7 +214,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     rol = "ADMINISTRADOR",
                     empresa = "GSM Servicios Digitales",
                     telefono = "+56900009999",
-                    medioContacto = "WhatsApp"
+                    medioContacto = "Mensajería"
                 )
             )
             usuarioDao.insertarUsuarios(usuariosMock)
@@ -250,7 +250,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     estadoAnterior = null,
                     estadoNuevo = "RECIBIDA",
                     accion = "CREACION",
-                    comentario = "Solicitud registrada formalmente desde mensaje de WhatsApp.",
+                    comentario = "Solicitud registrada formalmente desde mensaje de mensajería.",
                     perfilUsuario = "CLIENTE",
                     evidenciaAdjunta = "captura_error_500_ficticia.png",
                     fechaCambio = ahora - (2 * horaMs)

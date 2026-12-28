@@ -47,10 +47,10 @@ import com.example.gsm.data.model.EstadoSolicitud
 import com.example.gsm.data.model.PlanSoporte
 import com.example.gsm.data.model.PrioridadSolicitud
 import com.example.gsm.data.model.Solicitud
-import com.example.gsm.ui.theme.AppleGroupedBg
-import com.example.gsm.ui.theme.AppleLabelPrimary
-import com.example.gsm.ui.theme.AppleLabelSecondary
-import com.example.gsm.ui.theme.AppleSeparator
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmLabelPrimary
+import com.example.gsm.ui.theme.GsmLabelSecondary
+import com.example.gsm.ui.theme.GsmSeparator
 import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.ui.theme.GsmBlueTint
 import com.example.gsm.ui.view.components.GsmHaptics
@@ -60,7 +60,7 @@ import com.example.gsm.util.QrCodeUtil
 import kotlinx.coroutines.delay
 
 /**
- * Forma geométrica con troquelado semicircular real en los costados (estilo Apple Wallet / boarding pass).
+ * Forma geométrica con troquelado semicircular real en los costados (estilo credencial digital).
  */
 private class TicketPassShape(
     private val cornerRadiusDp: Float = 22f,
@@ -94,7 +94,7 @@ private fun Context.findActivity(): Activity? {
 }
 
 /**
- * Pase de Servicio Digital estilo Apple Wallet:
+ * Pase de Servicio Digital ESTILO CREDENCIAL DIGITAL:
  * - Recorte semicircular real, tipografía limpia y grilla 2x2 con `referencia` visible.
  * - QR redondeado con sello GSM y auto-brillo temporal al 100% mientras se presenta.
  * - Toque en el código para copiarlo al portapapeles con confirmación visual y háptica.
@@ -125,7 +125,7 @@ fun TarjetaWalletTicket(
         }
     }
 
-    // Auto-brillo temporal estilo Apple Wallet al mostrar el QR en pantalla
+    // Auto-brillo temporal ESTILO CREDENCIAL DIGITAL al mostrar el QR en pantalla
     DisposableEffect(abierto) {
         val window = context.findActivity()?.window
         val brilloAnterior = window?.attributes?.screenBrightness
@@ -153,7 +153,7 @@ fun TarjetaWalletTicket(
         PrioridadSolicitud.URGENTE -> Triple(PlanSoporte.MAX, Color(0xFF34C759), "6h SLA")
         PrioridadSolicitud.ALTA -> Triple(PlanSoporte.PRO, Color(0xFFFF9500), "24h SLA")
         PrioridadSolicitud.MEDIA -> Triple(PlanSoporte.PRO, GsmBlue, "72h SLA")
-        PrioridadSolicitud.BAJA -> Triple(PlanSoporte.PLUS, AppleLabelSecondary, "7d SLA")
+        PrioridadSolicitud.BAJA -> Triple(PlanSoporte.PLUS, GsmLabelSecondary, "7d SLA")
     }
 
     val (fondoEstado, textoEstado) = when (solicitud.estado) {
@@ -182,7 +182,7 @@ fun TarjetaWalletTicket(
             )
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // 1. CABECERA SOBRIA ESTILO APPLE WALLET
+            // 1. CABECERA SOBRIA ESTILO CREDENCIAL DIGITAL
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -256,7 +256,7 @@ fun TarjetaWalletTicket(
                             GsmHaptics.exito(haptic)
                         },
                         shape = RoundedCornerShape(8.dp),
-                        color = if (copiadoReciente) SuccessGreenBg else AppleGroupedBg
+                        color = if (copiadoReciente) SuccessGreenBg else GsmGroupedBg
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
@@ -268,12 +268,12 @@ fun TarjetaWalletTicket(
                                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
-                                color = if (copiadoReciente) SuccessGreenText else AppleLabelPrimary
+                                color = if (copiadoReciente) SuccessGreenText else GsmLabelPrimary
                             )
                             Icon(
                                 imageVector = if (copiadoReciente) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
                                 contentDescription = "Copiar código",
-                                tint = if (copiadoReciente) SuccessGreenText else AppleLabelSecondary,
+                                tint = if (copiadoReciente) SuccessGreenText else GsmLabelSecondary,
                                 modifier = Modifier.size(13.dp)
                             )
                         }
@@ -290,7 +290,7 @@ fun TarjetaWalletTicket(
                     text = solicitud.titulo,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = AppleLabelPrimary,
+                    color = GsmLabelPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -300,7 +300,7 @@ fun TarjetaWalletTicket(
                     CampoPaseWallet(
                         etiqueta = "REFERENCIA",
                         valor = solicitud.referencia?.takeIf { it.isNotBlank() } ?: "Sin referencia",
-                        colorValor = if (!solicitud.referencia.isNullOrBlank()) GsmBlue else AppleLabelSecondary,
+                        colorValor = if (!solicitud.referencia.isNullOrBlank()) GsmBlue else GsmLabelSecondary,
                         modifier = Modifier.weight(1f)
                     )
                     CampoPaseWallet(
@@ -318,7 +318,7 @@ fun TarjetaWalletTicket(
                     CampoPaseWallet(
                         etiqueta = if (estaAtrasada) "ESTADO SLA" else "EMISIÓN",
                         valor = if (estaAtrasada) "Plazo vencido" else formatearFechaHora(solicitud.fechaCreacion),
-                        colorValor = if (estaAtrasada) AlertRedText else AppleLabelPrimary,
+                        colorValor = if (estaAtrasada) AlertRedText else GsmLabelPrimary,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -332,7 +332,7 @@ fun TarjetaWalletTicket(
                     .height(1.dp)
             ) {
                 drawLine(
-                    color = AppleSeparator,
+                    color = GsmSeparator,
                     start = Offset(0f, 0f),
                     end = Offset(size.width, 0f),
                     strokeWidth = 2f,
@@ -354,7 +354,7 @@ fun TarjetaWalletTicket(
                         onClick = toggle,
                         interactionSource = interaction,
                         shape = RoundedCornerShape(14.dp),
-                        color = AppleGroupedBg,
+                        color = GsmGroupedBg,
                         modifier = Modifier
                             .fillMaxWidth()
                             .pressableScale(interaction)
@@ -380,13 +380,13 @@ fun TarjetaWalletTicket(
                                     text = "Mostrar código QR",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = AppleLabelPrimary
+                                    color = GsmLabelPrimary
                                 )
                             }
                             Icon(
                                 imageVector = Icons.Rounded.KeyboardArrowDown,
                                 contentDescription = "Desplegar QR",
-                                tint = AppleLabelSecondary
+                                tint = GsmLabelSecondary
                             )
                         }
                     }
@@ -396,7 +396,7 @@ fun TarjetaWalletTicket(
                             shape = RoundedCornerShape(20.dp),
                             color = Color.White,
                             shadowElevation = 1.dp,
-                            border = androidx.compose.foundation.BorderStroke(0.5.dp, AppleSeparator),
+                            border = androidx.compose.foundation.BorderStroke(0.5.dp, GsmSeparator),
                             modifier = Modifier
                                 .clickable(onClick = toggle)
                                 .padding(2.dp)
@@ -418,13 +418,13 @@ fun TarjetaWalletTicket(
                         Icon(
                             imageVector = Icons.Rounded.LightMode,
                             contentDescription = null,
-                            tint = AppleLabelSecondary,
+                            tint = GsmLabelSecondary,
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
                             text = "Brillo máximo activo para lectura rápida",
                             style = MaterialTheme.typography.labelSmall,
-                            color = AppleLabelSecondary
+                            color = GsmLabelSecondary
                         )
                     }
 
@@ -480,10 +480,10 @@ fun TarjetaWalletTicket(
                             imageVector = Icons.Rounded.KeyboardArrowUp,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
-                            tint = AppleLabelSecondary
+                            tint = GsmLabelSecondary
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Ocultar QR", style = MaterialTheme.typography.labelSmall, color = AppleLabelSecondary)
+                        Text("Ocultar QR", style = MaterialTheme.typography.labelSmall, color = GsmLabelSecondary)
                     }
                 }
             }
@@ -496,7 +496,7 @@ private fun CampoPaseWallet(
     etiqueta: String,
     valor: String,
     modifier: Modifier = Modifier,
-    colorValor: Color = AppleLabelPrimary
+    colorValor: Color = GsmLabelPrimary
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
@@ -504,7 +504,7 @@ private fun CampoPaseWallet(
             style = MaterialTheme.typography.labelSmall,
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,
-            color = AppleLabelSecondary,
+            color = GsmLabelSecondary,
             letterSpacing = 0.5.sp
         )
         Text(

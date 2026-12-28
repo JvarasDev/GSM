@@ -25,7 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gsm.ui.view.screens.usuario.componentes.BadgePill
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 import com.example.gsm.util.FileUtil
 
 data class DatosEvidenciaVisualizar(
@@ -87,7 +87,7 @@ fun VisorEvidenciaModal(
                     Icon(
                         imageVector = FileUtil.obtenerIconoVectorSegunMime(evidencia.tipoArchivo),
                         contentDescription = null,
-                        tint = TeamworkBlue,
+                        tint = GsmBlue,
                         modifier = Modifier.size(24.dp)
                     )
                     Text(
@@ -145,7 +145,7 @@ fun VisorEvidenciaModal(
                             BadgePill(
                                 texto = evidencia.estadoRevision,
                                 colorFondo = Color.White,
-                                colorTexto = TeamworkBlue
+                                colorTexto = GsmBlue
                             )
                         }
                     }
@@ -249,7 +249,7 @@ fun VisorEvidenciaModal(
                                 Icon(
                                     imageVector = FileUtil.obtenerIconoVectorSegunMime(evidencia.tipoArchivo),
                                     contentDescription = null,
-                                    tint = TeamworkBlue,
+                                    tint = GsmBlue,
                                     modifier = Modifier.size(46.dp)
                                 )
                                 Text(
@@ -276,7 +276,7 @@ fun VisorEvidenciaModal(
                         FileUtil.abrirArchivoExterno(context, evidencia.uriString, evidencia.tipoArchivo)
                     },
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))

@@ -14,8 +14,8 @@ All notable changes to **GSM** are documented in this file following [Keep a Cha
   - `alertaSlaPreventiva`: scheduled Cloud Function sending FCM Push alerts at 75% SLA window.
   - `notificarAsignacionTicket` & `notificarNuevoMensajeChat`: event-driven FCM Push triggers.
 - **Hardened Firestore Rules (`firestore.rules`):** Role-scoped access, immutable audit history, internal-note isolation, and schema/size validation.
-- **Apple HIG UI System:** Unified `ui/theme/` color scheme, San Francisco-inspired tabular type scale, 3-level corner radius tokens, 2×2 login/user grids, Apple Messages-style chat, Dynamic Island-style `GsmToastHost`, unified `GsmDialog`/`GsmMenu`, and frosted `PantallaExitoCompleta`.
-- **Apple Wallet Service Pass & iOS Code Scanner:** Rounded QR generation with GSM badge and shareable PNG card (`QrCodeUtil`), real semicircular cutout notches (`TicketPassShape`), auto-brightness boost, tap-to-copy code, cutout-masked CameraX scanner, and gallery QR reading via ML Kit.
+- **Unified GSM UI System:** Unified `ui/theme/` color scheme, tabular type scale, 3-level corner radius tokens, 2×2 login/user grids, clean conversational chat bubbles, floating pill `GsmToastHost`, unified `GsmDialog`/`GsmMenu`, and frosted `PantallaExitoCompleta`.
+- **Digital Service Pass & Code Scanner:** Rounded QR generation with GSM badge and shareable PNG card (`QrCodeUtil`), real semicircular cutout notches (`TicketPassShape`), auto-brightness boost, tap-to-copy code, cutout-masked CameraX scanner, and gallery QR reading via ML Kit.
 - **Automated Testing & CI/CD:** 37 JUnit 4 unit tests (repositories, crypto, RBAC polymorphism, ViewModels) + 2 Compose UI tests + GitHub Actions CI workflow + Dependabot + ProGuard/R8 baseline rules.
 
 ### Security

@@ -15,14 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.gsm.ui.theme.AppleGroupedBg
-import com.example.gsm.ui.theme.AppleLabelPrimary
-import com.example.gsm.ui.theme.AppleLabelSecondary
+import com.example.gsm.ui.theme.GsmGroupedBg
+import com.example.gsm.ui.theme.GsmLabelPrimary
+import com.example.gsm.ui.theme.GsmLabelSecondary
 import com.example.gsm.ui.theme.GsmRedBg
 import com.example.gsm.ui.theme.GsmRedText
 
 /**
- * Diálogo modal unificado estilo Apple cuando un código QR no coincide con ningún ticket.
+ * Diálogo modal unificado limpio GSM cuando un código QR no coincide con ningún ticket.
  */
 @Composable
 fun QrNoEncontradoDialog(
@@ -44,7 +44,7 @@ fun QrNoEncontradoDialog(
         contenidoExtra = {
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = AppleGroupedBg
+                color = GsmGroupedBg
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
@@ -54,14 +54,14 @@ fun QrNoEncontradoDialog(
                     Text(
                         text = "Código:",
                         style = MaterialTheme.typography.labelSmall,
-                        color = AppleLabelSecondary
+                        color = GsmLabelSecondary
                     )
                     Text(
                         text = codigoEscaneado.ifBlank { "Vacío / No legible" },
                         style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                         fontWeight = FontWeight.Bold,
                         fontFamily = FontFamily.Monospace,
-                        color = AppleLabelPrimary
+                        color = GsmLabelPrimary
                     )
                 }
             }

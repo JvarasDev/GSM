@@ -64,7 +64,7 @@ class FakeFlowApiService : FlowApiService {
             payer = "cliente@empresa.cl",
             paymentData = FlowPaymentData(
                 date = "2026-11-13 11:31:00",
-                media = "Webpay",
+                media = "Tarjeta",
                 amount = montoSimulado,
                 currency = "CLP"
             )

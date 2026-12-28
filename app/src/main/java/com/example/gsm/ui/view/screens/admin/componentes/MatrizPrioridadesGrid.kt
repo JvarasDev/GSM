@@ -18,7 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.gsm.data.model.PrioridadSolicitud
 import com.example.gsm.ui.view.screens.usuario.componentes.SeccionTitulo
-import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.ui.theme.GsmBlue
 
 @Composable
 private fun TarjetaKpiPrioridad(
@@ -63,7 +63,7 @@ private fun TarjetaKpiPrioridad(
                 text = cantidadAnim.toString(),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                color = TeamworkBlue
+                color = GsmBlue
             )
             Text(
                 text = "SLA: $sla",

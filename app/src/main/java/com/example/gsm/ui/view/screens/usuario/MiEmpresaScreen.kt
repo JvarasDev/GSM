@@ -1,4 +1,6 @@
 package com.example.gsm.ui.view.screens.usuario
+import com.example.gsm.ui.theme.GsmBlue
+import com.example.gsm.ui.theme.GsmGroupedBg
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -51,7 +53,7 @@ fun MiEmpresaScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppleBackground)
+            .background(GsmGroupedBg)
             .padding(horizontal = 16.dp, vertical = 14.dp)
             .verticalScroll(rememberScrollState())
     ) {
@@ -79,11 +81,11 @@ fun MiEmpresaScreen(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = TeamworkBlue.copy(alpha = 0.12f),
+                        color = GsmBlue.copy(alpha = 0.12f),
                         modifier = Modifier.size(42.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Filled.Business, contentDescription = null, tint = TeamworkBlue)
+                            Icon(Icons.Filled.Business, contentDescription = null, tint = GsmBlue)
                         }
                     }
                     Column(modifier = Modifier.weight(1f)) {
@@ -118,7 +120,7 @@ fun MiEmpresaScreen(
                         mostrarDialogoAgregar = true
                     },
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(46.dp)
@@ -211,14 +213,14 @@ fun MiEmpresaScreen(
                             ) {
                                 Surface(
                                     shape = CircleShape,
-                                    color = if (miembro.activo) TeamworkBlue.copy(alpha = 0.14f) else Color(0xFFE5E5EA),
+                                    color = if (miembro.activo) GsmBlue.copy(alpha = 0.14f) else Color(0xFFE5E5EA),
                                     modifier = Modifier.size(40.dp)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
                                             text = miembro.nombre.take(1).uppercase(),
                                             fontWeight = FontWeight.Bold,
-                                            color = if (miembro.activo) TeamworkBlue else Color(0xFF8E8E93),
+                                            color = if (miembro.activo) GsmBlue else Color(0xFF8E8E93),
                                             fontSize = 15.sp
                                         )
                                     }
@@ -324,7 +326,7 @@ fun MiEmpresaScreen(
                             mostrarDialogoAgregar = false
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue)
+                    colors = ButtonDefaults.buttonColors(containerColor = GsmBlue)
                 ) {
                     Text("Guardar", fontWeight = FontWeight.Bold)
                 }

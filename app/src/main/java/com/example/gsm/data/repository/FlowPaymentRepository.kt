@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Repositorio oficial para la pasarela de pagos Flow (Chile).
- * Gestiona la creación de órdenes de pago seguras y la verificación de estados con Flow / Webpay Plus.
+ * Gestiona la creación de órdenes de pago seguras y la verificación de estados con Flow.
  */
 class FlowPaymentRepository(
     private val apiServiceOverride: FlowApiService? = null,
@@ -60,7 +60,7 @@ class FlowPaymentRepository(
 
     /**
      * Genera una nueva orden de pago en Flow para el plan contratado.
-     * Retorna la URL de redirección a la pasarela Webpay y el token único.
+     * Retorna la URL de redirección a la pasarela de pagos y el token único.
      */
     suspend fun crearOrdenPago(
         plan: PlanSoporte,
