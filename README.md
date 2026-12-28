@@ -10,7 +10,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-API%2026--37-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Tests](https://img.shields.io/badge/Tests-37%20Unit%20%2B%202%20UI-success.svg)](app/src/test/java/com/example/gsm/)
+[![Tests](https://img.shields.io/badge/Tests-38%20Unit%20%2B%202%20UI-success.svg)](app/src/test/java/com/example/gsm/)
 [![Security](https://img.shields.io/badge/Security-SQLCipher%20%2B%20AES--256--GCM-0A7E07.svg)](SECURITY.md)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-1C1C1E.svg)](LICENSE)
 
@@ -67,10 +67,10 @@ flowchart LR
 14. [Modelo Entidad-Relación y Migraciones Room (`version = 5`)](#-14-modelo-entidad-relación-y-migraciones-room-version--5)
 15. [Integración de Mensajería, QR ZXing y `FileProvider`](#-15-integración-de-mensajería-qr-zxing-y-fileprovider)
 16. [API REST (Retrofit + HMAC-SHA256) y Servicios Cloud (Firestore, Appwrite, FCM v2)](#-16-api-rest-retrofit--hmac-sha256-y-servicios-cloud-firestore-appwrite-fcm-v2)
-17. [Estrategia de Pruebas Automatizadas (24 Unit + 2 Compose UI)](#-17-estrategia-de-pruebas-automatizadas-24-unit--2-compose-ui)
+17. [Estrategia de Pruebas Automatizadas (38 Unit + 2 Compose UI)](#-17-estrategia-de-pruebas-automatizadas-38-unit--2-compose-ui)
 18. [APK Firmado y Configuración Release](#-18-apk-firmado-y-configuración-release)
 19. [Preguntas Técnicas de Defensa (FAQ Arquitectura)](#-19-preguntas-técnicas-de-defensa-faq-arquitectura)
-20. [Autores](#-20-autores)
+20. [Autor](#-20-autor)
 
 ---
 
@@ -83,7 +83,7 @@ Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, cor
 **GSM (Gestión de Solicitudes de Servicios Digitales)** resuelve el problema mediante una arquitectura **MVVM + Repository Pattern + Facade (`GsmRepository`)** con soporte **Offline-First** y sincronización en tiempo real:
 
 - **Código Único y Trazabilidad:** genera identificadores únicos `SOL-YYYY-XXXX` indexados en SQLite y Firestore, más bitácora completa en `historial`.
-- **RBAC Estrictamente Aplicado en Dominio:** separa `CLIENTE`, `ADMINISTRADOR` y `TECNICO` tanto en UI como mediante aserciones `require(...)` en `GsmRepository.kt` (OWASP A01).
+- **RBAC Estrictamente Aplicado en Dominio:** separa `CLIENTE`, `ADMINISTRADOR`, `TECNICO` y `SUPERVISOR` mediante la jerarquía polimórfica `PoliticaRol` y aserciones `require(...)` en `GsmRepository.kt` (OWASP A01).
 - **Offline-First con Reconciliación Cloud:** funciona sin internet contra **Room v5 cifrado con SQLCipher** y sincroniza bidireccionalmente con **Cloud Firestore** (`GsmSyncCoordinator`) y **Appwrite Storage** apenas detecta conectividad.
 - **Seguridad en Reposo y Tránsito:** passphrase aleatoria `SecureRandom` de 256 bits para SQLCipher (`SecurityKeyManager`) + cifrado por campo **AES-256-GCM** (`ENC:v1:`) en Firestore (`GsmCryptoManager`).
 - **Pasarela de Pagos REST Real:** consumo de **Flow Chile** vía **Retrofit 2 + OkHttp + Gson** con firma criptográfica **HMAC-SHA256** (`FlowSigner`), apertura en `CustomTabsIntent` y fallback seguro a simulador en Vercel.
@@ -496,7 +496,7 @@ Los servicios técnicos del negocio se modelan localmente en el enum `CategoriaS
 
 ---
 
-## 🧪 17. Estrategia de Pruebas Automatizadas (37 Unit + 2 Compose UI)
+## 🧪 17. Estrategia de Pruebas Automatizadas (38 Unit + 2 Compose UI)
 
 | Tipo | Suite | Cantidad | Dobles / Cobertura exacta verificada |
 | :--- | :--- | :---: | :--- |
@@ -505,6 +505,7 @@ Los servicios técnicos del negocio se modelan localmente en el enum `CategoriaS
 | **Unitaria (POO / RBAC)** | [`PoliticaRolTest.kt`](app/src/test/java/com/example/gsm/model/PoliticaRolTest.kt) | **2** | Polimorfismo en `PoliticaRol` para las 4 subclases (`CLIENTE`, `ADMINISTRADOR`, `TECNICO`, `SUPERVISOR`) y visibilidad de tickets. |
 | **Unitaria (Solicitudes)** | [`SolicitudRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/SolicitudRepositoryTest.kt) | **5** | Creación + cálculo SLA, patrón `SOL-YYYY-XXXX`, asignación (`ASIGNADA`), resolución (`RESUELTA`) y CRUD de `referencia` (`FakeSolicitudDao`). |
 | **Unitaria (Repositorio Principal)** | [`GsmRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/GsmRepositoryTest.kt) | **3** | Guardas RBAC (incluyendo bloqueo de escritura para `SUPERVISOR`), SLA (`6h` urgente), notas internas filtradas y flujo completo de 8 estados (`FakeSolicitudDao`, `FakeHistorialDao`, `FakeNotificacionDao`, `FakeUsuarioDao`). |
+| **Unitaria (Notificaciones)** | [`NotificacionRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/NotificacionRepositoryTest.kt) | **1** | Marcado de lectura por ticket (`marcarLeidasPorSolicitud`) y global (`marcarTodasComoLeidas`) sin afectar otros tickets/usuarios (`FakeNotificacionDao`). |
 | **Unitaria (Usuarios)** | [`UsuarioRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/UsuarioRepositoryTest.kt) | **8** | Autenticación, bloqueo por cuenta inactiva, cambio obligatorio de clave, alta Admin, activación/suspensión y perfil (`FakeUsuarioDao`). |
 | **Unitaria (ViewModels)** | [`AuthViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AuthViewModelTest.kt), [`SolicitudViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/SolicitudViewModelTest.kt), [`DetalleSolicitudViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/DetalleSolicitudViewModelTest.kt), [`AdminDashboardViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AdminDashboardViewModelTest.kt) | **11** | Auth (6), filtrado de bandeja por los 4 roles y QR (2), edición de `referencia` y ciclo de detalle (2), métricas SLA + creación de usuario `SUPERVISOR` (1). |
 | **Instrumentada UI** | [`LoginFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/LoginFormUiTest.kt), [`CambiarPasswordFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/CambiarPasswordFormUiTest.kt) | **2** | Renderizado Compose, scroll, entrada de texto en formularios y estado de botones (`createComposeRule()`). |
@@ -513,7 +514,7 @@ Los servicios técnicos del negocio se modelan localmente en el enum `CategoriaS
 
 ## 📦 18. APK Firmado y Configuración Release
 
-- **Keystore:** [`keystore/gsm-release.jks`](keystore/gsm-release.jks)
+- **Keystore:** `keystore/gsm-release.jks` *(excluido de Git por seguridad; configurado localmente vía `local.properties`)*
 - **Configuración en [`app/build.gradle.kts`](app/build.gradle.kts):** `signingConfigs.release` lee `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` y `KEY_PASSWORD` desde `local.properties`; `buildTypes.release` mantiene `optimization { enable = false }` para garantizar compatibilidad con las librerías JNI de SQLCipher, Firestore y Gson.
 - **Artefacto generado tras `assembleRelease`:** `app/release/app-release.apk`.
 
